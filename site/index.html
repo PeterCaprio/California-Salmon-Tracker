@@ -46,7 +46,7 @@ a{color:inherit;text-underline-offset:3px}
 #cv,#map>#ov{position:absolute;inset:0;width:100%;height:100%;display:block}
 .in{animation:in .22s ease-out}@keyframes in{from{opacity:0}}
 #hint{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);background:#2E2A22E6;color:#F7F2E4;padding:8px 16px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#hint.on{opacity:1}
-#map>#sp{position:absolute;top:160px;left:12px;background:#F7F2E4;border-color:#6A5640}#map>#sp button{color:#5A5242}#map>#sp button[aria-pressed=true]{background:#8E3B1E;color:#fff}
+#map>.ctl{position:absolute;top:160px;left:12px;flex-direction:column;align-items:flex-start}#map>.ctl .seg{background:#F7F2E4;border-color:#6A5640}#map>.ctl button{color:#5A5242}#map>.ctl button[aria-pressed=true]{background:#8E3B1E;color:#fff}
 #map text{paint-order:stroke;stroke:#F7F2E4;stroke-opacity:.82;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 .st{cursor:pointer}.st:focus{outline:none}.st:focus-visible circle.hit{stroke:#1F73A8;stroke-width:2.5}.st:hover .dot{fill-opacity:1;stroke-width:2.5}
 #zoom{position:absolute;right:12px;top:12px;display:grid;border:1px solid #6A5640;border-radius:4px;overflow:hidden}
@@ -80,30 +80,29 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--ink2);padding:10px 0}
 .above b{display:block;font:600 clamp(23px,3vw,34px)/1.1 var(--disp)}.above span{color:var(--ink2);font-size:15px}.above .w{font-size:21px;font-style:italic;font-weight:500;color:var(--ink2)}
 .gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px 34px}
 .g .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.g .n{font:600 21px/1.15 var(--disp)}.g .c{font-size:14px;color:var(--ink2)}.g svg{display:block;width:100%;height:74px;margin-top:6px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(28px,4vw,60px)}.areas h3{font:600 21px/1.15 var(--disp);margin:0 0 8px;display:flex;justify-content:space-between;gap:12px}.areas h3 span{font:400 15px var(--ui);color:var(--ink2);align-self:end}
+.ar{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:15px;line-height:1.25;padding:3px 0}.ar i{display:block;height:11px;border-radius:0 3px 3px 0;min-width:2px;background:var(--fish)}.ar u{text-decoration:none;text-align:right}
+.ctl [hidden]{display:none}.ctl{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.areas{grid-template-columns:minmax(0,1fr)}.ar{grid-template-columns:minmax(0,150px) minmax(0,1fr) 50px}}
 .fn{font-size:13px;color:var(--ink2);margin:14px 0 0}
 footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:13px;color:var(--ink2)}
 .src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(28px,5vw,70px)}
 .src section{border:0;padding-block:10px 26px}.src p{margin:0 0 11px}.src table{width:100%;border-collapse:collapse}.src td,.src th{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}.src th{color:var(--ink2);font-weight:400}
 @media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}.state{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.two,.src{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){nav{margin-left:-12px}.state{gap:14px 20px}.state .s{font-size:23px}.state p{font-size:15px}.above{grid-template-columns:repeat(2,minmax(0,1fr))}
-#key,#card{position:static;width:auto;border:0;background:none;padding:12px 0 0;color:var(--ink)}#card{position:relative;border-top:1px solid var(--line);margin-top:12px}#card th,#card p,#card button{color:var(--ink2)}#card td:nth-child(2){color:var(--fish)}#key{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#map.full #key{display:none}#map.full #card{position:absolute;left:12px;right:12px;bottom:12px;margin:0;border:1px solid #6A5640;background:#F7F2E4;color:#2E2A22;padding:12px 16px}#map.full #card :is(th,p,button){color:#5A5242}#map.full>#sp{top:12px}.seg button{padding:0 12px}}
+#key,#card{position:static;width:auto;border:0;background:none;padding:12px 0 0;color:var(--ink)}#card{position:relative;border-top:1px solid var(--line);margin-top:12px}#card th,#card p,#card button{color:var(--ink2)}#card td:nth-child(2){color:var(--fish)}#key{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#map.full #key{display:none}#map.full #card{position:absolute;left:12px;right:12px;bottom:12px;margin:0;border:1px solid #6A5640;background:#F7F2E4;color:#2E2A22;padding:12px 16px}#map.full #card :is(th,p,button){color:#5A5242}#map.full>.ctl{top:12px}.seg button{padding:0 12px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>Klamath Salmon</h1><p>The 2026 run, mid-December</p>
+<header><h1>Klamath Salmon</h1><p id="sub"></p>
 <nav aria-label="Pages"><a href="#river" id="n1">River</a><a href="#sources" id="n2">Sources</a></nav></header>
 
 <main id="main">
 <div class="hero">
-<dl class="state">
-<div><dt>Chinook</dt><dd><div class="s" style="border:0;padding:0">A modest run, now over</div><p>Quieter than last year.</p></dd></div>
-<div><dt>Coho</dt><dd><div class="s" style="border:0;padding:0">Strong, and still arriving</div><p>Nearly all of them are in the Scott.</p></dd></div>
-<div><dt>Steelhead</dt><dd><div class="s" style="border:0;padding:0">Just getting started</div><p>The first winter fish are showing up.</p></dd></div>
-<div><dt>The river</dt><dd><div class="s" style="border:0;padding:0">Low for December</div><p>A good rain would help fish move.</p></dd></div>
-</dl>
+<dl class="state" id="state"></dl>
 <div>
-<div class="mapbar"><div class="seg" id="sp" role="group" aria-label="Species on the map"></div><span>Adults counted through December 10</span></div>
+<div class="mapbar"><div class="ctl"><div class="seg" id="mode" role="group" aria-label="What the map shows"></div><div class="seg" id="sp" role="group" aria-label="Species on the map"></div></div><span id="mapnote"></span></div>
 <div id="map" tabindex="0" role="application" aria-label="Map of the Klamath basin with fish counting stations and former dam sites"><canvas id="cv"></canvas><svg id="ov"></svg><div id="hint">Click the map, then scroll to zoom</div>
 <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Fill the window" title="Fill the window"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11"/></svg></button><button id="zr">Reset</button></div></div>
 </div>
@@ -113,12 +112,15 @@ footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:13px;c
 <div class="two"><div><div class="keys"><span><i class="a"></i>2026</span><span><i class="b"></i>2025</span></div><div class="chart" id="season" style="height:330px"></div></div>
 <div><h3 class="sub" id="bt"></h3><div class="bars" id="bars"></div></div></div></section>
 
+<section><h2>Where last year’s run went</h2><p class="lede">Adult fall Chinook that reached spawning grounds and hatcheries in <span id="ay"></span>, from the ocean upstream.</p>
+<div class="areas" id="areas"></div><p class="fn" id="catch"></p></section>
+
 <section><div class="head"><div><h2>Year by year</h2><p class="lede" id="yl"></p></div><div class="seg" id="yr" role="group" aria-label="River"></div></div>
 <div class="chart" id="years" style="height:340px"></div>
 <details><summary>See the numbers</summary><div class="tb"><table id="yt"></table></div></details>
 <h3 class="sub" style="margin:34px 0 0">Chinook past the old Iron Gate Dam</h3><div class="above" id="above"></div></section>
 
-<section><h2>The river now</h2><p class="lede">Water levels this fall. The shaded band is the normal range for each date.</p><div class="gs" id="gs"></div><p class="fn">Flow in cubic feet per second, USGS gauges, evening of December 21.</p></section>
+<section><h2>The river now</h2><p class="lede">Water levels this fall. The shaded band is the normal range for each date.</p><div class="gs" id="gs"></div><p class="fn" id="gnote"></p></section>
 
 <section><h2>Coho move when the water rises</h2><p class="lede">Scott River, this fall. Fish wait for good flows to push upriver.</p><div class="chart" id="pulse" style="height:380px"></div></section>
 </main>
@@ -128,16 +130,21 @@ footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:13px;c
 <section><h2>Fish</h2>
 <p><b>This season and last, by week.</b> California Department of Fish and Wildlife (CDFW), Klamath River Project in-season updates, as reported by <a href="https://www.siskiyou.news/category/survey/">Siskiyou News</a>. Early December 2025 from the <a href="https://www.norcalfishreports.com/fish_reports/233571/winter-steelhead-are-starting-to-arrive!.php">Trinity River fish report</a>.</p>
 <p><b>2025 full-season counts.</b> CDFW final reports for the <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247130">Shasta</a>, <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247131">Scott</a>, <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247414">Bogus</a>, <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247716">Jenny</a> and <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247718">Shovel</a>.</p>
+<p><b>Nests this fall.</b> US Fish and Wildlife Service with the Karuk, Yurok and Hoopa Valley tribes and CDFW: <a href="https://www.fws.gov/sites/default/files/documents/2026-12/trinityreddupdate_2026_12_18.pdf">Trinity, December 18, 2026</a>, <a href="https://www.fws.gov/sites/default/files/documents/2025-12/trinityreddupdate_2025_12_19.pdf">Trinity, December 19, 2025</a>, <a href="https://fws.gov/sites/default/files/documents/2026-12/klamath-spawn-update-04dec2026_0.pdf">Klamath, December 4, 2026</a>. Preliminary.</p>
+<p><b>Last year’s whole run, by area.</b> From the same CDFW table as the yearly totals.</p>
+<p><b>Shasta River springs.</b> <a href="https://watershed.ucdavis.edu/sites/g/files/dgvnsk8531/files/products/2021-11/Jeffres-et-al-Shasta-Longitudinal-Baseline-2010.pdf">UC Davis, 2010</a>.</p>
 <p><b>Yearly totals.</b> CDFW, <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247955">Klamath River Basin Fall Chinook Run-size Estimates, 1978–2025</a>. 2025 is preliminary.</p>
 <p><b>Above the old Iron Gate Dam.</b> Sonar estimates, <a href="https://www.nature.com/articles/s41598-026-65437-0">Scientific Reports, 2026</a>, and <a href="https://caltrout.org/wp-content/uploads/2026/12/261202-Klamath-SONAR-Project-Report-2025_SHARE.pdf">CalTrout, 2026</a>.</p>
 <p><b>Farthest fish.</b> Beatty Gap, Sprague River, <a href="https://caltrout.org/what-we-do/projects/tracking-the-repopulation-of-fishes-after-dam-removal-on-the-klamath-river">CalTrout</a>. Position approximate.</p>
 <p><b>Coho and flow.</b> <a href="https://fisheries.legislature.ca.gov/sites/fisheries.legislature.ca.gov/files/2021-5-3%20CDFW%20Ltr%20to%20SWRCB%20re%20Scott%20River%20Best%20Available%20Scientific%20Information%20for%20Instream%20Flow%20Criteria.pdf">CDFW letter, 2021</a>.</p></section>
 <section><h2>How fresh it is</h2><table><tr><th>What</th><th>Usually arrives</th></tr>
-<tr><td>River flow</td><td>Within an hour or so</td></tr><tr><td>Station counts</td><td>Weekly in season, about a day behind</td></tr><tr><td>Basin total</td><td>First estimate the next March</td></tr><tr><td>Final station counts</td><td>The next July to October</td></tr><tr><td>Final sonar count</td><td>The next August to December</td></tr></table>
-<p class="fn">Based on how the 2025 season was published. This draft is a snapshot and does not update by itself yet.</p></section>
+<tr><td>River flow</td><td>Within an hour or so</td></tr><tr><td>Nest surveys</td><td>Every week or two in season</td></tr><tr><td>Station counts</td><td>Weekly in season, about a day behind</td></tr><tr><td>Basin total</td><td>First estimate the next March</td></tr><tr><td>Final station counts</td><td>The next July to October</td></tr><tr><td>Final sonar count</td><td>The next August to December</td></tr></table>
+<p class="fn">Based on how the 2025 season was published. </p></section>
 <section><h2>Reading the numbers</h2>
 <p>Station counts are adults that passed upstream, minus those that came back down. They miss fish that spawn below the station and fish that pass while a station is out of the water.</p>
-<p>The five stations see only part of the run. The lower Trinity weir is on the map, but its counts are not in this draft.</p>
+<p>The five stations see only part of the run, all of it upriver. The lower Klamath has no live count. Yurok Tribe and state crews track the catch there, and those numbers come out the next spring. The lower Trinity weir’s weekly counts go out by email and are not included.</p>
+<p>A nest is not a fish. Survey crews usually figure two adults per nest, and nest circles on the map are sized that way. Trinity nests include some coho, sorted out after the season. High water keeps crews off some stretches in some weeks, so year-to-year nest counts are a rough guide.</p>
+<p>Last year’s area numbers mix station counts, nest surveys and carcass surveys. Circles sit near the middle of each area. The sonar count at the old Iron Gate Dam is a separate estimate and does not match these areas exactly.</p>
 <p>Chinook are compared with the same week last year. Coho and steelhead are compared with all of last season, because last year’s early counts were later revised.</p>
 <p>“Typical” is the middle value of the last ten yearly totals. For the Scott that includes fish below the station.</p>
 <p>Weekly coho counts were read once a week, so the bars show arrivals between readings.</p></section>
@@ -155,7 +162,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:13px;c
 <script>
 {
 const $=i=>document.getElementById(i),fmt=d3.format(','),SP={chinook:'Chinook',coho:'Coho',steelhead:'Steelhead'};
-let D,M,sp='chinook',river='basin',sel=null;
+let D,M,mode='now',sp='chinook',river='basin',sel=null;
 const on=()=>!$('main').hidden,day=s=>new Date(2026,+s.slice(0,2)-1,+s.slice(3));
 const seg=(el,items,cur,fn)=>{el.replaceChildren(...Object.entries(items).map(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>fn(k);return b}))};
 const sv=(el,h)=>{el.querySelector('svg')?.remove();const w=el.clientWidth;return[d3.select(el).append('svg').attr('viewBox',`0 0 ${w} ${h}`),w]};
@@ -179,7 +186,7 @@ let Z=d3.zoomIdentity,W=0,H=0,home=d3.zoomIdentity,engaged=false,full=false,item
 const base=new Image(),tiles=new Map(),canv=()=>$('cv');
 const atHome=()=>Z.k<=home.k*1.001;
 const zoom=d3.zoom().filter(e=>{
-  if(e.target.closest('#zoom,#card,#key,#sp'))return false;
+  if(e.target.closest('#zoom,#card,#key,.ctl'))return false;
   if(e.type==='wheel'){if(!(engaged||full||e.ctrlKey||e.metaKey)){hint();return false}return !(atHome()&&e.deltaY>0&&!full&&!e.ctrlKey)}
   if(e.type.startsWith('touch'))return e.touches.length>1||!atHome()||full;
   return !e.button})
@@ -208,11 +215,11 @@ function initMap(){
  el.call(zoom);
  $('zi').onclick=()=>go(zoom.scaleBy,2);$('zo').onclick=()=>go(zoom.scaleBy,.5);$('zr').onclick=()=>go(zoom.transform,home);$('zf').onclick=()=>fill(!full);
  $('map').addEventListener('pointerdown',()=>engaged=true);$('map').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')engaged=false});
- $('map').addEventListener('click',e=>{if(sel&&!e.composedPath().some(n=>n.matches?.('.st,#card,#zoom,#key,#sp')))pick(sel)});
+ $('map').addEventListener('click',e=>{if(sel&&!e.composedPath().some(n=>n.matches?.('.st,#card,#zoom,#key,.ctl')))pick(sel)});
  $('map').addEventListener('keydown',e=>{const d={ArrowLeft:[90,0],ArrowRight:[-90,0],ArrowUp:[0,90],ArrowDown:[0,-90]}[e.key];if(e.key==='+'||e.key==='=')$('zi').click();else if(e.key==='-')$('zo').click();else if(e.key==='0')$('zr').click();else if(d&&!atHome())go(zoom.translateBy,d[0]/Z.k,d[1]/Z.k);else return;e.preventDefault()});
  addEventListener('keydown',e=>{if(e.key==='Escape'){if(sel)pick(sel);else if(full)fill(false)}});
  const key=document.createElement('div');key.id='key';
- key.innerHTML=`<div><svg viewBox="0 0 30 18"><circle cx="15" cy="9" r="7.5" fill="#8E3B1E" fill-opacity=".85" stroke="#F7F2E4" stroke-width="1.5"/></svg>Fish counted</div><div><svg viewBox="0 0 30 18"><path d="M3 9H27" stroke="#8E3B1E" stroke-width="3"/></svg>Reopened river</div><div><svg viewBox="0 0 30 18"><path d="M2 9H28" stroke="#3F7F9C" stroke-width="2"/><path d="M15 1V6.5M15 11.500V17" stroke="currentColor" stroke-width="3"/></svg>Dam removed</div><div><svg viewBox="0 0 30 18"><path d="M2 9H28" stroke="#3F7F9C" stroke-width="2"/><path d="M15 1V17" stroke="currentColor" stroke-width="3"/></svg>Dam still standing</div><div><svg viewBox="0 0 30 18"><path d="M15 3L21 14H9Z" fill="#1F5F7D" stroke="#F7F2E4"/></svg>USGS gauge</div>`;
+ key.innerHTML=`<div><svg viewBox="0 0 30 18"><circle cx="15" cy="9" r="7.5" fill="#8E3B1E" fill-opacity=".85" stroke="#F7F2E4" stroke-width="1.5"/></svg>Fish counted</div><div id="kn"><svg viewBox="0 0 30 18"><circle cx="15" cy="9" r="7" fill="#F7F2E4" fill-opacity=".45" stroke="#8E3B1E" stroke-width="2.6"/></svg>Nests counted</div><div><svg viewBox="0 0 30 18"><path d="M3 9H27" stroke="#8E3B1E" stroke-width="3"/></svg>Reopened river</div><div><svg viewBox="0 0 30 18"><path d="M2 9H28" stroke="#3F7F9C" stroke-width="2"/><path d="M15 1V6.5M15 11.500V17" stroke="currentColor" stroke-width="3"/></svg>Dam removed</div><div><svg viewBox="0 0 30 18"><path d="M2 9H28" stroke="#3F7F9C" stroke-width="2"/><path d="M15 1V17" stroke="currentColor" stroke-width="3"/></svg>Dam still standing</div><div><svg viewBox="0 0 30 18"><path d="M15 3L21 14H9Z" fill="#1F5F7D" stroke="#F7F2E4"/></svg>USGS gauge</div>`;
  $('map').append(key);place();
  new ResizeObserver(size).observe($('map'));size();
 }
@@ -221,10 +228,11 @@ function size(){const el=$('map');if(!el.clientWidth)return;const w=el.clientWid
  const[a,b,c,d]=M.box,k=Math.max(Math.min(W/(c-a),H/(d-b))*.96,W/M.w,H/M.h),at=(x,y,k)=>d3.zoomIdentity.translate(W/2-x*k,H/2-y*k).scale(k);home=at((a+c)/2,(b+d)/2,k);
  zoom.extent([[0,0],[W,H]]).translateExtent([[0,0],[M.w,M.h]]).scaleExtent([k,KMAX]);place();home=zoom.constrain()(home,[[0,0],[W,H]],[[0,0],[M.w,M.h]]);
  d3.select(el).interrupt().call(zoom.transform,was?home:at(cx,cy,Math.max(k,Z.k)));clearTimeout(relay);paint();layout()}
-function fill(v){full=v;$('map').classList.toggle('full',v);document.documentElement.classList.toggle('lock',v);$('zf').setAttribute('aria-label',v?'Close full view':'Fill the window');$('zf').title=$('zf').getAttribute('aria-label');v?$('map').append($('sp')):document.querySelector('.mapbar').prepend($('sp'));place();size()}
+function fill(v){full=v;$('map').classList.toggle('full',v);document.documentElement.classList.toggle('lock',v);$('zf').setAttribute('aria-label',v?'Close full view':'Fill the window');$('zf').title=$('zf').getAttribute('aria-label');v?$('map').append(document.querySelector('.ctl')):document.querySelector('.mapbar').prepend(document.querySelector('.ctl'));place();size()}
 /* on phones the key and card sit under the map */
 function place(){const small=innerWidth<=620&&!full,k=$('key'),c=$('card');for(const e of[k,c])if(e){small?$('map').after(e):$('map').append(e)}if(small&&c&&k)k.after(c)}
 /* symbols and labels: placed once the map settles, carried along while it moves */
+const marks=()=>mode==='last'?D.areas.map(([k,name,v])=>({k,name,v,c:M.areas[k],say:'adult Chinook, '+D.areasYear})):[...Object.entries(D.stations).map(([k,s])=>({k,name:s.name,v:s[sp][0],c:M.stations[k],say:SP[sp]})),...(sp==='chinook'?Object.entries(D.nests).map(([k,n])=>({k:'n_'+k,name:n.name,v:n.v,c:M.areas[k],nest:true,say:'nests'})):[])];
 function layout(){
  const el=$('map');if(!el.clientWidth||!W)return;clearTimeout(relay);laidK=Z.k;
  const S=Z.k,zk=S/.3,pr=c=>[c[0]*S+Z.x,c[1]*S+Z.y],un=p=>[(p[0]-Z.x)/S,(p[1]-Z.y)/S],tiny=W<480;
@@ -233,11 +241,11 @@ function layout(){
  const pin=(par,c)=>{const g=par.append('g');items.push({n:g.node(),c,p:pr(c)});return g};
  const dots=[];const inV=(p,m=0)=>p[0]>m&&p[1]>m&&p[0]<W-m&&p[1]<H-m;
  const mr=el.getBoundingClientRect();
- for(const id of['zoom','key','card','sp']){const e=$(id);if(e&&el.contains(e)&&e.offsetParent!==undefined){const r=e.getBoundingClientRect();if(r.width)placed.push([r.left-mr.left-6,r.top-mr.top-6,r.right-mr.left+6,r.bottom-mr.top+6])}}
+ for(const e of[$('zoom'),$('key'),$('card'),document.querySelector('.ctl')]){if(e&&el.contains(e)&&e.offsetParent!==undefined){const r=e.getBoundingClientRect();if(r.width)placed.push([r.left-mr.left-6,r.top-mr.top-6,r.right-mr.left+6,r.bottom-mr.top+6])}}
  placed.push([0,H-40,170,H]);
  for(const n of Object.keys(major))for(const c of M.rivers[n]){const p=pr(c),q=soft.at(-1);if(inV(p)&&(!q||Math.hypot(p[0]-q[0],p[1]-q[1])>7))soft.push(p)}
  const fr=tiny?.7:1,rad=v=>v?(4.5+Math.sqrt(v)*.24)*fr+Math.max(0,Math.min(4,zk-1)):4.5*fr;
- for(const[k,s]of Object.entries(D.stations)){const p=pr(M.stations[k]);dots.push([...p,rad(s[sp][0])])}
+ const ms=marks().sort((a,b)=>b.v-a.v);for(const m of ms){m.r=rad(m.nest?m.v*2:m.v);dots.push([...pr(m.c),m.r])}
  const mk=(p,r)=>placed.push([p[0]-r,p[1]-r,p[0]+r,p[1]+r]);
  const bar=(c,a,gone)=>{const g=pin(lm,c),p=pr(c),t=(a+90)*Math.PI/180,u=[Math.cos(t),Math.sin(t)],f=1+Math.min(.6,Math.max(0,zk-1)*.12),l=(tiny?6:8)*f,o=gone?2.6*f:0;for(const w of[[6,'#F7F2E4'],[3,'#2E2A22']])for(const s of gone?[1,-1]:[1])g.append('path').attr('d',gone?`M${p[0]+u[0]*o*s},${p[1]+u[1]*o*s}L${p[0]+u[0]*l*s},${p[1]+u[1]*l*s}`:`M${p[0]-u[0]*l},${p[1]-u[1]*l}L${p[0]+u[0]*l},${p[1]+u[1]*l}`).attr('stroke',w[1]).attr('stroke-width',w[0]*f).attr('stroke-opacity',w[0]>4?.8:1);mk(p,l-1)};
  const gone=['Iron Gate','Copco 1','Copco 2','J.C. Boyle'],labels=[];
@@ -245,18 +253,19 @@ function layout(){
   if(zk<1.6&&n!=='Copco 1'||n==='Copco 2'&&zk<4)continue;labels.push({c,p,r:10,pri:g?(zk<1.6?1:2):5,lead:g,t:[[n==='Copco 1'&&zk<4?(zk<1.6?(tiny?'Dams removed':'Four dams removed'):'Copco 1 and 2'):n+(g?'':' Dam'),F.dam,'#2E2A22']]})}
  for(const g of D.gauges){const c=M.gauges[g.id],p=pr(c);if(!inV(p,4)||dots.some(d=>Math.hypot(d[0]-p[0],d[1]-p[1])<d[2]+4))continue;pin(lm,c).append('path').attr('d',`M${p[0]},${p[1]-7}l6.5,11.500h-13Z`).attr('fill','#1F5F7D').attr('stroke','#F7F2E4').attr('stroke-width',1.3);mk(p,7);if(zk>=1.6)labels.push({c,p,r:9,pri:4,t:[[fmt(Math.round(g.now))+' cfs, '+g.state.toLowerCase(),F.ga,'#1F4F68']]})}
  const hollow=(c,t,pri,lead)=>{const p=pr(c);if(!inV(p,4))return;pin(lm,c).append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',5).attr('fill','#F7F2E4').attr('stroke','#8E3B1E').attr('stroke-width',2.2);mk(p,6);labels.push({c,p,r:8,pri,lead,t})};
+ if(mode==='now')hollow(M.lower,tiny&&zk<1.6?[['No live count',F.dam,'#5E2410']]:[['Lower river',F.dam,'#5E2410'],['no live count',F.ga,'#5A5242']],3,true);
  hollow(M.far,[[tiny?'Farthest seen':'Farthest Chinook seen',F.dam,'#5E2410']],3,true);
- if(zk>=1.6)hollow(M.stations.trinity,[['Lower Trinity weir',F.dam,'#5E2410']],4,true);
- if(zk>=4)hollow(M.stations.sonar,[['Sonar',F.dam,'#5E2410'],['final count pending',F.ga,'#5A5242']],3,true);
+ if(mode==='now'&&zk>=1.6)hollow(M.stations.trinity,[['Lower Trinity weir',F.dam,'#5E2410'],['no recent count',F.ga,'#5A5242']],4,true);
+ if(mode==='now'&&zk>=4)hollow(M.stations.sonar,[['Sonar',F.dam,'#5E2410'],['final count pending',F.ga,'#5A5242']],3,true);
  const press=(g,k)=>g.classed('st',true).on('click',()=>pick(k));
  // stations, biggest first so small ones stay on top
- for(const[k,s]of Object.entries(D.stations).sort((a,b)=>b[1][sp][0]-a[1][sp][0])){const c=M.stations[k],p=pr(c),v=s[sp][0],r=rad(v);if(!inV(p,-r))continue;
-  const g=press(pin(lm,c),k).attr('tabindex',0).attr('role','button').attr('aria-label',`${s.name}, ${fmt(v)} ${SP[sp]}`).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(k)}});
+ for(const{k,name,v,c,r,nest,say}of ms){const p=pr(c);if(!inV(p,-r))continue;const small=zk<1.6&&(mode==='last'?v<(tiny?3000:1000):tiny&&v<100&&k!==sel);
+  const g=press(pin(lm,c),k).attr('tabindex',0).attr('role','button').attr('aria-label',`${name}, ${fmt(v)} ${say}`).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(k)}});if(small)g.attr('data-quiet',1);
   g.append('circle').attr('class','hit').attr('cx',p[0]).attr('cy',p[1]).attr('r',Math.max(r+3,15)).attr('fill','transparent');
-  g.append('circle').attr('class','dot').attr('cx',p[0]).attr('cy',p[1]).attr('r',r).attr('fill',v?'#8E3B1E':'#F7F2E4').attr('fill-opacity',v?(k===sel?1:.86):.9).attr('stroke',k===sel?'#2E2A22':v?'#F7F2E4':'#8E3B1E').attr('stroke-width',k===sel?2.5:1.5);
-  mk(p,r*.92);labels.push({c,p,r:r+3,pri:1,lead:true,k,t:tiny&&zk<1.6?[[s.name.split(' ')[0]+'  '+fmt(v),'700 15px "Cormorant Garamond",Georgia,serif','#4A1C0C']]:[[s.name,F.st,'#4A1C0C'],[fmt(v),F.num,'#4A1C0C']]})}
+  g.append('circle').attr('class','dot').attr('cx',p[0]).attr('cy',p[1]).attr('r',r).attr('fill',v&&!nest?'#8E3B1E':'#F7F2E4').attr('fill-opacity',nest?.45:v?(k===sel?1:.86):.9).attr('stroke',k===sel?'#2E2A22':v&&!nest?'#F7F2E4':'#8E3B1E').attr('stroke-width',nest?3:k===sel?2.5:1.5);
+  mk(p,r*.92);if(small)continue;const val=fmt(v)+(nest?' nests':'');labels.push({c,p,r:r+3,pri:1,lead:true,k,t:tiny&&zk<1.6?[[({trinity:'Trinity',upper:'Main stem',trinhatch:'Hatchery',n_trinity:'Trinity',n_middle:'Middle',n_upper:'Upper'}[k]||name.split(' ')[0])+'  '+val,'700 15px "Cormorant Garamond",Georgia,serif','#4A1C0C']]:[[name,F.st,'#4A1C0C'],[val,F.num,'#4A1C0C']]})}
  // point labels: least-cost free position, preferring where the label was before
- let area=0;const cap=()=>area>W*H*(tiny?.048:.046);
+ let area=0;const cap=()=>area>W*H*(tiny?.055:.06);
  const enter=(g,key)=>{now.set(key,1);if(!seen.has(key)&&!calm)g.classed('in',true)};
  const put=L=>{if(L.pri!==1&&cap())return false;const ws=L.t.map(t=>tw(t[0],t[1])),w=Math.max(...ws),lh=19,h=L.t.length*lh,key=L.t[0][0].split('  ')[0],old=seen.get(key);let best=null;
   for(const d of L.lead?[0,16,32,50,70,92,116].concat(L.k?[145,175]:[]):[0,5])for(let i=0;i<16;i++){const a=i*Math.PI/8,ax=L.p[0]+Math.cos(a)*(L.r+d),ay=L.p[1]+Math.sin(a)*(L.r+d),cx=Math.cos(a),cy=Math.sin(a);
@@ -272,7 +281,7 @@ function layout(){
   if(L.k){press(g,L.k);g.append('rect').attr('x',best.x-3).attr('y',best.y-2).attr('width',w+6).attr('height',h+4).attr('fill','transparent')}
   const mid=Math.abs(best.cx)<=.3,left=best.cx<-.3;
   L.t.forEach((t,i)=>g.append('text').attr('class','lab').attr('x',mid?best.x+w/2:left?best.x+w:best.x).attr('y',best.y+14+i*lh).attr('text-anchor',mid?'middle':left?'end':'start').style('font',t[1]).attr('fill',t[2]).text(t[0]));return true};
- const tight=l=>['dams','shovel','jenny','bogus','shasta','scott'].indexOf(l.k||'dams');labels.sort((a,b)=>a.pri-b.pri||tight(a)-tight(b)).filter(l=>l.pri<=3).forEach(l=>{if(!put(l)&&l.k){l.loose=true;if(put(l))dropped.splice(dropped.indexOf(l.t[0][0]),1)}});
+ const tight=l=>['dams','shovel','jenny','bogus','shasta','scott'].indexOf(l.k||'dams');const first=(lo,hi)=>labels.sort((a,b)=>a.pri-b.pri||tight(a)-tight(b)).filter(l=>l.pri>lo&&l.pri<=hi).forEach(l=>{if(!put(l)&&l.k){l.loose=true;if(put(l))dropped.splice(dropped.indexOf(l.t[0][0]),1)}});first(0,1);
  // river names follow the river
  let id=0;const rv=(n,f,col,far=[])=>{if(cap())return null;const raw=M.rivers[n].map(pr),P=[];let car=0;for(let i=1;i<raw.length;i++){const a=raw[i-1],b=raw[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!inV(a,-40)){if(P.at(-1))P.push(null);car=0;continue}let t=car;for(;t<l;t+=3)P.push([a[0]+(b[0]-a[0])*t/l,a[1]+(b[1]-a[1])*t/l]);car=t-l}
   const need=tw(n,f,.7)+10,lim=zk>3?22:13;let best=null;
@@ -287,7 +296,7 @@ function layout(){
   if(!best){if(!far.length)dropped.push(n);return null}
   placed.push(best.ub);boxes.push(best.ub);area+=(best.ub[2]-best.ub[0])*(best.ub[3]-best.ub[1])*.6;const pid='rp'+id++;defs.append('path').attr('id',pid).attr('d',d3.line().curve(d3.curveCatmullRom)(best.o));
   const g=pin(ll,un(best.o[4]));enter(g,'~'+n);g.append('text').attr('class','lab rl').style('font',f).attr('letter-spacing',.7).attr('fill',col).append('textPath').attr('href','#'+pid).attr('startOffset',4).text(n);return best.o[0]};
- const col='#1F4F68',a1=rv('Klamath River',F.riv,col);if(a1&&!tiny)rv('Klamath River',F.riv,col,[a1]);
+ const col='#1F4F68',a1=rv('Klamath River',F.riv,col);if(!a1&&zk<2.5)for(const c of[M.areas.midcreeks,M.towns.Klamath,M.gauges['11530500']]){const p=pr(c);if(inV(p,6)&&put({c,p,r:9,lead:true,t:[['Klamath River',F.riv,col]]})){dropped.splice(dropped.indexOf('Klamath River'),1);break}}first(1,3);if(a1&&!tiny)rv('Klamath River',F.riv,col,[a1]);
  for(const n of['Trinity River',...(zk<2.5?[]:['Scott River','Shasta River']),'Salmon River','Sprague River','Williamson River'])rv(n,F.riv,col);
  const water=q=>{for(const[n,c]of Object.entries(M.lakes)){if((n==='Upper Klamath Lake')!==q||!q&&zk<1.6)continue;const p=pr(c),r=Math.min(70,c[2]*S*.8);if(inV(p,6)&&!(tiny&&zk<1.6))put({c,p,r,t:[[n,F.crk,col]]})}};
  water(true);
@@ -302,14 +311,22 @@ function layout(){
  seen=now;el.dataset.dropped=dropped.join('|');move();
 }
 function drawMap(){size();layout()}
-function pick(k){sel=k===sel?null:k;$('card')?.remove();if(sel){const s=D.stations[k],c=document.createElement('div');c.id='card';const row=n=>`<tr><td>${SP[n]}</td><td>${fmt(s[n][0])}</td><td>${s[n][1]==null?'n/a':fmt(s[n][1])}</td></tr>`;
- c.innerHTML=`<button aria-label="Close">×</button><h3>${s.name}</h3><table><tr><th></th><th>2026</th><th>2025</th></tr>${Object.keys(SP).map(row).join('')}</table><p>Counted through ${s.through}. Final count pending. Last year’s coho and steelhead are full-season totals.</p>`;c.querySelector('button').onclick=()=>pick(k);$('map').append(c);place()}layout()}
+function pick(k){sel=k===sel?null:k;$('card')?.remove();if(sel){const c=document.createElement('div');c.id='card';let h;
+ if(mode==='last'){const a=D.areas.find(a=>a[0]===k);h=`<h3>${a[1]}</h3><p style="color:inherit;font-size:17px">${fmt(a[2])} adult Chinook in ${D.areasYear}</p>`+(D.notes[k]?`<p>${D.notes[k]}</p>`:'')}
+ else if(k.startsWith('n_')){const n=D.nests[k.slice(2)];h=`<h3>${n.name}</h3><table><tr><th></th><th>2026</th><th>2025</th></tr><tr><td>Nests</td><td>${fmt(n.v)}</td><td>${n.last==null?'n/a':fmt(n.last)}</td></tr></table><p>${n.note} Counted through ${n.through}.</p>`}
+ else{const s=D.stations[k],row=n=>`<tr><td>${SP[n]}</td><td>${fmt(s[n][0])}</td><td>${s[n][1]==null?'n/a':fmt(s[n][1])}</td></tr>`;h=`<h3>${s.name}</h3><table><tr><th></th><th>2026</th><th>2025</th></tr>${Object.keys(SP).map(row).join('')}</table>${D.notes[k]?`<p>${D.notes[k]}</p>`:''}<p>Counted through ${s.through}. Last year’s coho and steelhead are full-season totals.</p>`}
+ c.innerHTML='<button aria-label="Close">×</button>'+h;c.querySelector('button').onclick=()=>pick(k);$('map').append(c);place()}layout()}
+function setMode(k){if(sel)pick(sel);mode=k;seg($('mode'),{now:'This fall',last:'Last year’s whole run'},mode,setMode);$('sp').hidden=mode==='last';$('kn').style.display=mode==='now'&&sp==='chinook'?'':'none';$('mapnote').textContent=mode==='last'?`Adult Chinook in ${D.areasYear}, preliminary`:`Adults counted through ${D.text.counted}`;drawMap()}
+function words(){const T=D.text;$('sub').textContent=T.sub;$('state').innerHTML=T.states.map(([a,b,c])=>`<div><dt>${a}</dt><dd><div class="s" style="border:0;padding:0">${b}</div><p>${c}</p></dd></div>`).join('');$('ay').textContent=D.areasYear;
+ $('gnote').textContent='Flow in cubic feet per second, USGS gauges, '+d3.timeFormat('%B %-d')(new Date(d3.max(D.gauges,g=>g.at)))+'.';
+ const mx=d3.max(D.areas,a=>a[2]);$('areas').innerHTML=[...d3.group(D.areas,a=>a[3])].map(([n,l])=>`<div><h3>${n}<span>${fmt(d3.sum(l,a=>a[2]))}</span></h3>${l.map(a=>`<div class="ar"><span>${a[1]}</span><i style="width:${a[2]/mx*100}%"></i><u>${fmt(a[2])}</u></div>`).join('')}</div>`).join('');
+ $('catch').textContent=`Nearly every fish swims through the lower river, but few spawn there. It is where many are caught instead: ${fmt(D.catch.lower)} adults on the lower Klamath and ${fmt(D.catch.trinity)} on the Trinity, not included above.`}
 
 /* ---------- charts ---------- */
 const axis=(g,y,w,ml,n=4)=>{for(const t of y.ticks(n)){g.append('path').attr('d',`M${ml},${y(t)}H${w}`).attr('stroke','var(--line)').attr('stroke-width',t?.7:1.2);g.append('text').attr('x',ml-8).attr('y',y(t)+4).attr('text-anchor','end').text(fmt(t))}};
 function season(){const el=$('season'),h=330;if(!el.clientWidth)return;const [g,w]=sv(el,h),s=sp==='steelhead'?null:D.weekly[sp];
  if(!s){g.append('text').attr('x',0).attr('y',40).text('No weekly record for steelhead yet.');return}
- const ml=46,x=d3.scaleTime([sp==='coho'?day('10-25'):day('09-05'),day('12-16')],[ml,w-8]),y=d3.scaleLinear([0,d3.max(Object.values(s).flat(),d=>d[1])*1.1],[h-28,12]);axis(g,y,w,ml);
+ const ml=46,x=d3.scaleTime([sp==='coho'?day('10-25'):day('09-05'),d3.max(Object.values(s).flat(),d=>d3.timeDay.offset(day(d[0]),6))],[ml,w-8]),y=d3.scaleLinear([0,d3.max(Object.values(s).flat(),d=>d[1])*1.1],[h-28,12]);axis(g,y,w,ml);
  for(const t of x.ticks(w<460?d3.timeMonth:d3.timeWeek.every(2)))g.append('text').attr('x',x(t)).attr('y',h-6).attr('text-anchor','middle').text(d3.timeFormat(w<460?'%b':'%b %-d')(t));
  const ln=d3.line(d=>x(day(d[0])),d=>y(d[1])).curve(d3.curveMonotoneX);
  for(const[k,c]of[['2025','--last'],['2026','--fish']]){g.append('path').attr('d',ln(s[k])).attr('fill','none').attr('stroke',`var(${c})`).attr('stroke-width',k==='2026'?3:2);for(const d of s[k])g.append('circle').attr('cx',x(day(d[0]))).attr('cy',y(d[1])).attr('r',4).attr('fill',`var(${c})`).attr('stroke','var(--bg)').attr('stroke-width',2)}
@@ -317,7 +334,7 @@ function season(){const el=$('season'),h=330;if(!el.clientWidth)return;const [g,
  g.append('rect').attr('width',w).attr('height',h).attr('fill','transparent').on('pointermove pointerdown',e=>{const[a,b]=d3.pointer(e),p=d3.least(pts,p=>Math.hypot(p[0]-a,p[1]-b));tip(el,p[0],p[1],[`${d3.timeFormat('%b %-d')(day(p[3][0]))}, ${p[2]}`,`${fmt(p[3][1])} ${SP[sp]}`])}).on('pointerleave',()=>tip(el))}
 function bars(){const full=sp!=='chinook';$('bt').textContent=full?'By station, against all of last season':'By station, same week last year';const mx=d3.max(Object.values(D.stations).flatMap(s=>s[sp]));
  $('sl').textContent={chinook:'Adult Chinook at the five counting stations.',coho:'Adult coho at the Scott River station, where nearly all are counted.',steelhead:'Adult steelhead at the five counting stations.'}[sp];
- $('bars').innerHTML=Object.entries(D.stations).map(([k,s])=>`<div class="bar"><div class="t"><b>${s.name}</b><span>${sp==='chinook'&&D.typical[k]?'typical year '+fmt(D.typical[k]):''}</span></div>${[0,1].map(i=>`<div class="r"><i class="${'ab'[i]}" style="width:${s[sp][i]?s[sp][i]/mx*100:0}%"></i><u>${s[sp][i]==null?'n/a':fmt(s[sp][i])}</u></div>`).join('')}</div>`).join('')+`<p class="fn" style="margin:0">${{chinook:'2026 through December 10, 2025 through December 4. Final count pending.',coho:'2026 so far. Final count pending. Last year’s early counts missed many fish.',steelhead:'2026 so far. Final count pending.'}[sp]}</p>`}
+ $('bars').innerHTML=Object.entries(D.stations).map(([k,s])=>`<div class="bar"><div class="t"><b>${s.name}</b><span>${sp==='chinook'&&D.typical[k]?'typical year '+fmt(D.typical[k]):''}</span></div>${[0,1].map(i=>`<div class="r"><i class="${'ab'[i]}" style="width:${s[sp][i]?s[sp][i]/mx*100:0}%"></i><u>${s[sp][i]==null?'n/a':fmt(s[sp][i])}</u></div>`).join('')}</div>`).join('')+`<p class="fn" style="margin:0">${D.text.bars[sp]}</p>`}
 function years(){const el=$('years'),h=340;if(!el.clientWidth)return;const [g,w]=sv(el,h),d=Object.entries(D.years[river]).map(([a,b])=>[+a,b]),ml=60,x=d3.scaleBand(d3.range(1978,2027),[ml,w]).padding(.22),y=d3.scaleLinear([0,d3.max(d,q=>q[1])*1.02],[h-28,58]);
  $('yl').textContent=river==='basin'?'Adult fall Chinook returning to the whole basin.':`Adult fall Chinook spawning in ${river==='bogus'?'Bogus Creek':'the '+D.stations[river].name}.`;axis(g,y,w,ml);
  const a=x(2023)+x.bandwidth()+x.step()*.11;g.append('rect').attr('x',x(2024)-x.step()*.11).attr('y',44).attr('width',w-x(2024)+x.step()*.11).attr('height',h-28-44).attr('fill','var(--band)').attr('fill-opacity',.6);
@@ -327,19 +344,19 @@ function years(){const el=$('years'),h=340;if(!el.clientWidth)return;const [g,w]
  const px=x(2026),b=x.bandwidth();g.append('rect').attr('x',px).attr('y',y(0)-34).attr('width',b).attr('height',34).attr('fill','none').attr('stroke','var(--fish)').attr('stroke-dasharray','3 3');
  for(const q of d3.range(1980,2026,w<520?15:w<800?10:5))g.append('text').attr('x',x(q)+b/2).attr('y',h-6).attr('text-anchor','middle').text(q);
  g.append('rect').attr('width',w).attr('height',h).attr('fill','transparent').on('pointermove pointerdown',e=>{const[m]=d3.pointer(e),i=Math.max(0,Math.min(48,Math.floor((m-ml)/x.step()))),q=d[i];q?tip(el,x(q[0])+b/2,y(q[1]),[String(q[0]),fmt(q[1])+' adults']):tip(el,px,y(0)-34,['2026','Final count pending'])}).on('pointerleave',()=>tip(el))}
-function gauges(){const n=112,x=d3.scaleLinear([0,n-1],[0,300]);$('gs').innerHTML=D.gauges.map(q=>{const y=d3.scaleSqrt([0,d3.max([...q.hi,...q.flow])],[60,3]),ar=d3.area((_,i)=>x(i),(_,i)=>y(q.lo[i]),(_,i)=>y(q.hi[i])),l=d3.line((_,i)=>x(i),v=>y(v)).defined(v=>v!=null);
- return`<div class="g"><div class="t"><span class="n">${q.name}</span><span>${q.state}</span></div><div class="c">${fmt(Math.round(q.now))} cfs${q.temp!=null?`, water ${Math.round(q.temp*1.8+32)}°F`:''}</div><svg viewBox="0 0 300 74" preserveAspectRatio="none" role="img" aria-label="${q.name}, flow since September, ${q.state.toLowerCase()}"><path d="${ar(q.hi)}" fill="var(--band)"/><path d="${l(q.flow)}" fill="none" stroke="var(--last)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="c mo"><span>Sep</span><span style="left:27%">Oct</span><span style="left:55%">Nov</span><span style="left:82%">Dec</span></div></div>`}).join('')}
-function pulse(){const el=$('pulse'),h=380;if(!el.clientWidth)return;const [g,w]=sv(el,h),q=D.gauges.find(a=>a.id==='11519500'),ml=52,x=d3.scaleTime([day('11-04'),day('12-14')],[ml,w-6]),st=new Date(2026,8,1),f=q.flow.map((v,i)=>[d3.timeDay.offset(st,i),v]).filter(d=>d[0]>=x.domain()[0]&&d[0]<=x.domain()[1]);
+function gauges(){const n=D.gauges[0].flow.length,x=d3.scaleLinear([0,n-1],[0,300]);s0=new Date(D.flowStart+'T00:00'),mon=d3.timeMonths(s0,d3.timeDay.offset(s0,n)).filter((_,i,a)=>a.length<7||i%2===0).map(m=>`<span style="left:${(d3.timeDay.count(s0,m)/(n-1)*100).toFixed(1)}%">${d3.timeFormat('%b')(m)}</span>`).filter((_,i,a)=>i<a.length).join('');$('gs').innerHTML=D.gauges.map(q=>{const y=d3.scaleSqrt([0,d3.max([...q.hi,...q.flow])],[60,3]),ar=d3.area((_,i)=>x(i),(_,i)=>y(q.lo[i]),(_,i)=>y(q.hi[i])),l=d3.line((_,i)=>x(i),v=>y(v)).defined(v=>v!=null);
+ return`<div class="g"><div class="t"><span class="n">${q.name}</span><span>${q.state}</span></div><div class="c">${fmt(Math.round(q.now))} cfs${q.temp!=null?`, water ${Math.round(q.temp*1.8+32)}°F`:''}</div><svg viewBox="0 0 300 74" preserveAspectRatio="none" role="img" aria-label="${q.name}, flow since September, ${q.state.toLowerCase()}"><path d="${ar(q.hi)}" fill="var(--band)"/><path d="${l(q.flow)}" fill="none" stroke="var(--last)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="c mo">${mon}</div></div>`}).join('')}
+function pulse(){const el=$('pulse'),h=380;if(!el.clientWidth)return;const [g,w]=sv(el,h),q=D.gauges.find(a=>a.id==='11519500'),ml=52,x=d3.scaleTime([day('11-04'),d3.timeDay.offset(day(D.weekly.coho['2026'].at(-1)[0]),4)],[ml,w-6]),st=new Date(2026,8,1),f=q.flow.map((v,i)=>[d3.timeDay.offset(st,i),v]).filter(d=>d[0]>=x.domain()[0]&&d[0]<=x.domain()[1]);
  const y1=d3.scaleLinear([0,200],[158,30]),y2=d3.scaleLinear([0,1400],[h-28,216]);axis(g,y1,w,ml,2);axis(g,y2,w,ml,3);
  for(const[t,y]of[['Flow, cubic feet per second',16],['Coho arriving between counts',200]])g.append('text').attr('x',0).attr('y',y).style('fill','var(--ink)').style('font','600 18px var(--disp)').text(t);
  g.append('path').attr('d',d3.area(d=>x(d[0]),y1(0),d=>y1(d[1]))(f)).attr('fill','var(--last)').attr('fill-opacity',.2);g.append('path').attr('d',d3.line(d=>x(d[0]),d=>y1(d[1]))(f)).attr('fill','none').attr('stroke','var(--last)').attr('stroke-width',2.5);
  const c=D.weekly.coho['2026'],B=[];for(let i=2;i<c.length;i++){const a=x(day(c[i-1][0]))+1.500,b=x(day(c[i][0]))-1.500,v=c[i][1]-c[i-1][1];B.push([a,b,v,c[i-1][0],c[i][0]]);g.append('rect').attr('x',a).attr('y',Math.min(y2(v),y2(0)-2)).attr('width',b-a).attr('height',Math.max(2,y2(0)-y2(v))).attr('fill','var(--fish)').attr('rx',2);g.append('text').attr('x',(a+b)/2).attr('y',y2(v)-7).attr('text-anchor','middle').style('fill','var(--ink)').text(fmt(v))}
- for(const t of['11-05','11-12','11-19','12-03','12-10'].filter((_,i)=>w>520||i%2===0))g.append('text').attr('x',x(day(t))).attr('y',h-6).attr('text-anchor','middle').text(d3.timeFormat('%b %-d')(day(t)));
+ const cd=D.weekly.coho['2026'].map(d=>d[0]).filter(t=>t>='11-05'),xs=[];for(const t of cd.filter(t=>{const X=x(day(t));if(xs.length&&X-xs.at(-1)<54)return false;xs.push(X);return true}))g.append('text').attr('x',x(day(t))).attr('y',h-6).attr('text-anchor','middle').text(d3.timeFormat('%b %-d')(day(t)));
  g.append('rect').attr('width',w).attr('height',h).attr('fill','transparent').on('pointermove pointerdown',e=>{const[m]=d3.pointer(e),d=d3.least(f,d=>Math.abs(x(d[0])-m));tip(el,x(d[0]),y1(d[1]),[d3.timeFormat('%b %-d')(d[0]),fmt(Math.round(d[1]))+' cfs'])}).on('pointerleave',()=>tip(el))}
-function setSp(k){sp=k;if(!on())return;for(const i of['sp','sp2'])seg($(i),SP,sp,setSp);drawMap();season();bars()}
+function setSp(k){if(sel?.startsWith('n_')&&k!=='chinook')pick(sel);sp=k;if(!on())return;$('kn').style.display=mode==='now'&&sp==='chinook'?'':'none';for(const i of['sp','sp2'])seg($(i),SP,sp,setSp);drawMap();season();bars()}
 function setR(k){river=k;seg($('yr'),{basin:'Whole basin',shasta:'Shasta',scott:'Scott',bogus:'Bogus'},river,setR);if(on())years()}
 function drawAll(){if(!on())return;drawMap();season();bars();years();pulse()}
-Promise.all([fetch('salmon.json').then(r=>r.json()),fetch('map.json').then(r=>r.json()),document.fonts.load('700 17px "Cormorant Garamond"').catch(()=>0),document.fonts.load('italic 600 15px "Cormorant Garamond"').catch(()=>0)]).then(([a,b])=>{D=a;M=b;initMap();setSp('chinook');setR('basin');$('yt').innerHTML='<tr><th>Year</th><th>Whole basin</th><th>Shasta</th><th>Scott</th><th>Bogus</th></tr>'+d3.range(2025,1977,-1).map(y=>`<tr><td>${y}</td>${['basin','shasta','scott','bogus'].map(k=>`<td>${fmt(D.years[k][y])}</td>`).join('')}</tr>`).join('');gauges();if(on())pulse();
+Promise.all([fetch('salmon.json').then(r=>r.json()),fetch('map.json').then(r=>r.json()),document.fonts.load('700 17px "Cormorant Garamond"').catch(()=>0),document.fonts.load('italic 600 15px "Cormorant Garamond"').catch(()=>0)]).then(([a,b])=>{D=a;M=b;M.lower=M.areas.lower;words();initMap();setMode('now');setSp('chinook');setR('basin');$('yt').innerHTML='<tr><th>Year</th><th>Whole basin</th><th>Shasta</th><th>Scott</th><th>Bogus</th></tr>'+d3.range(2025,1977,-1).map(y=>`<tr><td>${y}</td>${['basin','shasta','scott','bogus'].map(k=>`<td>${fmt(D.years[k][y])}</td>`).join('')}</tr>`).join('');gauges();if(on())pulse();
  $('above').innerHTML=D.above.map(([y,v,t])=>`<div><span>${y}</span><b class="${v?'':'w'}">${v?fmt(v):t}</b></div>`).join('');
  let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;if(on()){season();years();pulse()}}});document.fonts.ready.then(drawAll)}).catch(e=>{$('sl').textContent='The data did not load. Try refreshing.';console.error(e)});
 route();

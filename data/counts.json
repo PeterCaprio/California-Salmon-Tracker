@@ -1,0 +1,619 @@
+{
+ "season": 2026,
+ "text": {
+  "sub": "The 2026 run, mid-December",
+  "counted": "December 10",
+  "states": [
+   [
+    "Chinook",
+    "Busy on the Trinity, thin upriver",
+    "More nests than last year on the Trinity. Far fewer fish near the old dams."
+   ],
+   [
+    "Coho",
+    "Strong, and still arriving",
+    "Nearly all of those counted are in the Scott."
+   ],
+   [
+    "Steelhead",
+    "Just getting started",
+    "The first winter fish are showing up."
+   ],
+   [
+    "The river",
+    "Low for December",
+    "A good rain would help fish move."
+   ]
+  ],
+  "bars": {
+   "chinook": "2026 through December 10, 2025 through December 4. Final count pending.",
+   "coho": "2026 so far. Final count pending. Last year’s early counts missed many fish.",
+   "steelhead": "2026 so far. Final count pending."
+  }
+ },
+ "stations": {
+  "shasta": {
+   "name": "Shasta River",
+   "through": "Dec 10",
+   "chinook": [
+    3568,
+    5859
+   ],
+   "coho": [
+    2,
+    7
+   ],
+   "steelhead": [
+    62,
+    208
+   ]
+  },
+  "scott": {
+   "name": "Scott River",
+   "through": "Dec 10",
+   "chinook": [
+    1106,
+    2876
+   ],
+   "coho": [
+    2106,
+    509
+   ],
+   "steelhead": [
+    241,
+    557
+   ]
+  },
+  "bogus": {
+   "name": "Bogus Creek",
+   "through": "Dec 10",
+   "chinook": [
+    5,
+    316
+   ],
+   "coho": [
+    3,
+    12
+   ],
+   "steelhead": [
+    9,
+    null
+   ]
+  },
+  "shovel": {
+   "name": "Shovel Creek",
+   "through": "Dec 10",
+   "chinook": [
+    83,
+    263
+   ],
+   "coho": [
+    3,
+    3
+   ],
+   "steelhead": [
+    1,
+    0
+   ]
+  },
+  "jenny": {
+   "name": "Jenny Creek",
+   "through": "Dec 10",
+   "chinook": [
+    16,
+    208
+   ],
+   "coho": [
+    0,
+    0
+   ],
+   "steelhead": [
+    0,
+    1
+   ]
+  }
+ },
+ "weekly": {
+  "chinook": {
+   "2026": [
+    [
+     "09-10",
+     35
+    ],
+    [
+     "09-17",
+     629
+    ],
+    [
+     "09-24",
+     2020
+    ],
+    [
+     "10-01",
+     3197
+    ],
+    [
+     "10-08",
+     3528
+    ],
+    [
+     "10-15",
+     3632
+    ],
+    [
+     "10-29",
+     4364
+    ],
+    [
+     "11-12",
+     4738
+    ],
+    [
+     "11-19",
+     4777
+    ],
+    [
+     "12-10",
+     4778
+    ]
+   ],
+   "2025": [
+    [
+     "09-25",
+     2644
+    ],
+    [
+     "10-02",
+     4246
+    ],
+    [
+     "10-09",
+     5809
+    ],
+    [
+     "10-16",
+     7338
+    ],
+    [
+     "10-22",
+     8117
+    ],
+    [
+     "11-06",
+     9522
+    ],
+    [
+     "11-13",
+     9522
+    ],
+    [
+     "11-20",
+     9523
+    ],
+    [
+     "11-24",
+     9524
+    ],
+    [
+     "12-04",
+     9522
+    ]
+   ]
+  },
+  "coho": {
+   "2026": [
+    [
+     "10-29",
+     0
+    ],
+    [
+     "11-05",
+     3
+    ],
+    [
+     "11-12",
+     34
+    ],
+    [
+     "11-19",
+     789
+    ],
+    [
+     "11-24",
+     799
+    ],
+    [
+     "12-03",
+     2069
+    ],
+    [
+     "12-10",
+     2106
+    ]
+   ],
+   "2025": [
+    [
+     "11-04",
+     36
+    ],
+    [
+     "11-20",
+     38
+    ],
+    [
+     "11-24",
+     42
+    ],
+    [
+     "12-04",
+     38
+    ]
+   ]
+  }
+ },
+ "above": [
+  [
+   2023,
+   null,
+   "Blocked"
+  ],
+  [
+   2024,
+   7742,
+   ""
+  ],
+  [
+   2025,
+   13310,
+   ""
+  ],
+  [
+   2026,
+   null,
+   "Final count pending"
+  ]
+ ],
+ "nests": {
+  "trinity": {
+   "name": "Trinity main stem",
+   "v": 4159,
+   "last": 3093,
+   "through": "Dec 18",
+   "by": [
+    [
+     4098,
+     3047,
+     "first week of December"
+    ]
+   ],
+   "note": "Survey crews walk and float the river counting nests. A few of these are coho."
+  },
+  "middle": {
+   "name": "Middle Klamath",
+   "v": 206,
+   "last": null,
+   "through": "Dec 3",
+   "note": "Main river from the old Iron Gate Dam to just past Happy Camp. One of the lowest counts since 1993."
+  },
+  "upper": {
+   "name": "Above old Iron Gate",
+   "v": 52,
+   "last": null,
+   "through": "Dec 3",
+   "note": "Main river from the old dam to the Oregon line. One rough canyon is not surveyed, and Oregon counts separately."
+  }
+ },
+ "areasYear": 2025,
+ "areasTotal": 47492,
+ "areas": [
+  [
+   "lower",
+   "Lower Klamath creeks",
+   159,
+   "Lower river"
+  ],
+  [
+   "trinity",
+   "Trinity main stem",
+   14424,
+   "Trinity"
+  ],
+  [
+   "trincreeks",
+   "Trinity creeks",
+   356,
+   "Trinity"
+  ],
+  [
+   "trinhatch",
+   "Trinity hatchery",
+   6550,
+   "Trinity"
+  ],
+  [
+   "salmon",
+   "Salmon River",
+   1304,
+   "Middle river"
+  ],
+  [
+   "midcreeks",
+   "Middle Klamath creeks",
+   1523,
+   "Middle river"
+  ],
+  [
+   "middle",
+   "Middle Klamath main stem",
+   2139,
+   "Middle river"
+  ],
+  [
+   "scott",
+   "Scott River",
+   2326,
+   "Middle river"
+  ],
+  [
+   "shasta",
+   "Shasta River",
+   5562,
+   "Middle river"
+  ],
+  [
+   "bogus",
+   "Bogus Creek",
+   345,
+   "Middle river"
+  ],
+  [
+   "hatch",
+   "Fall Creek hatchery",
+   1073,
+   "Above old Iron Gate"
+  ],
+  [
+   "upper",
+   "Klamath main stem",
+   8845,
+   "Above old Iron Gate"
+  ],
+  [
+   "upcreeks",
+   "Jenny, Shovel, Fall and other creeks",
+   627,
+   "Above old Iron Gate"
+  ],
+  [
+   "spencer",
+   "Spencer Creek",
+   1895,
+   "Above old Iron Gate"
+  ],
+  [
+   "keno",
+   "Above Keno Dam",
+   364,
+   "Above old Iron Gate"
+  ]
+ ],
+ "catch": {
+  "lower": 1322,
+  "trinity": 2312
+ },
+ "notes": {
+  "shasta": "Cold springs off Mount Shasta feed it all year, which makes it one of the best salmon rivers in the basin.",
+  "jenny": "A small creek, open to salmon again only since 2024. Most fish that pass the old dam spawn in the main river instead.",
+  "shovel": "A small creek, open to salmon again only since 2024.",
+  "bogus": "A small creek just below the old Iron Gate Dam.",
+  "scott": "Nearly all the coho counted this fall are here."
+ },
+ "years": {
+  "scott": {
+   "1978": 3423,
+   "1979": 3396,
+   "1980": 2032,
+   "1981": 3147,
+   "1982": 5826,
+   "1983": 3398,
+   "1984": 1443,
+   "1985": 3051,
+   "1986": 3176,
+   "1987": 7769,
+   "1988": 4727,
+   "1989": 3000,
+   "1990": 1379,
+   "1991": 2019,
+   "1992": 1873,
+   "1993": 5035,
+   "1994": 2358,
+   "1995": 11198,
+   "1996": 11952,
+   "1997": 8284,
+   "1998": 3061,
+   "1999": 3021,
+   "2000": 5729,
+   "2001": 5398,
+   "2002": 4261,
+   "2003": 11988,
+   "2004": 445,
+   "2005": 698,
+   "2006": 3007,
+   "2007": 4494,
+   "2008": 3445,
+   "2009": 2167,
+   "2010": 2114,
+   "2011": 3019,
+   "2012": 7569,
+   "2013": 4036,
+   "2014": 10419,
+   "2015": 2092,
+   "2016": 1376,
+   "2017": 2269,
+   "2018": 1208,
+   "2019": 1681,
+   "2020": 812,
+   "2021": 1306,
+   "2022": 927,
+   "2023": 1663,
+   "2024": 847,
+   "2025": 2326
+  },
+  "shasta": {
+   "1978": 12024,
+   "1979": 7111,
+   "1980": 3762,
+   "1981": 7890,
+   "1982": 6533,
+   "1983": 3119,
+   "1984": 2362,
+   "1985": 2897,
+   "1986": 3274,
+   "1987": 4299,
+   "1988": 2586,
+   "1989": 1440,
+   "1990": 415,
+   "1991": 716,
+   "1992": 520,
+   "1993": 1341,
+   "1994": 3363,
+   "1995": 12816,
+   "1996": 1404,
+   "1997": 1667,
+   "1998": 2466,
+   "1999": 1296,
+   "2000": 11025,
+   "2001": 8452,
+   "2002": 6432,
+   "2003": 4134,
+   "2004": 833,
+   "2005": 2018,
+   "2006": 789,
+   "2007": 2009,
+   "2008": 2741,
+   "2009": 6145,
+   "2010": 1261,
+   "2011": 213,
+   "2012": 27600,
+   "2013": 6925,
+   "2014": 14412,
+   "2015": 6612,
+   "2016": 2754,
+   "2017": 3287,
+   "2018": 18675,
+   "2019": 5926,
+   "2020": 3775,
+   "2021": 5972,
+   "2022": 4403,
+   "2023": 4747,
+   "2024": 4951,
+   "2025": 5562
+  },
+  "bogus": {
+   "1978": 4928,
+   "1979": 5444,
+   "1980": 3321,
+   "1981": 2730,
+   "1982": 4818,
+   "1983": 2713,
+   "1984": 3039,
+   "1985": 3491,
+   "1986": 6124,
+   "1987": 9748,
+   "1988": 16215,
+   "1989": 2218,
+   "1990": 732,
+   "1991": 1261,
+   "1992": 598,
+   "1993": 3285,
+   "1994": 7817,
+   "1995": 45225,
+   "1996": 10420,
+   "1997": 9809,
+   "1998": 6630,
+   "1999": 3537,
+   "2000": 34678,
+   "2001": 11927,
+   "2002": 17530,
+   "2003": 15422,
+   "2004": 3493,
+   "2005": 5341,
+   "2006": 3368,
+   "2007": 4677,
+   "2008": 3001,
+   "2009": 5455,
+   "2010": 3180,
+   "2011": 2919,
+   "2012": 11792,
+   "2013": 3682,
+   "2014": 12607,
+   "2015": 2308,
+   "2016": 830,
+   "2017": 1874,
+   "2018": 3482,
+   "2019": 990,
+   "2020": 2233,
+   "2021": 2253,
+   "2022": 1721,
+   "2023": 3179,
+   "2024": 387,
+   "2025": 345
+  },
+  "basin": {
+   "1978": 92983,
+   "1979": 51295,
+   "1980": 45640,
+   "1981": 80292,
+   "1982": 66612,
+   "1983": 57546,
+   "1984": 47261,
+   "1985": 64438,
+   "1986": 195019,
+   "1987": 209134,
+   "1988": 191642,
+   "1989": 124340,
+   "1990": 35882,
+   "1991": 32670,
+   "1992": 26698,
+   "1993": 57212,
+   "1994": 63983,
+   "1995": 222768,
+   "1996": 175773,
+   "1997": 83736,
+   "1998": 90647,
+   "1999": 51048,
+   "2000": 218077,
+   "2001": 187333,
+   "2002": 160788,
+   "2003": 191948,
+   "2004": 78944,
+   "2005": 65227,
+   "2006": 61373,
+   "2007": 132131,
+   "2008": 70554,
+   "2009": 100644,
+   "2010": 90860,
+   "2011": 101977,
+   "2012": 295321,
+   "2013": 165025,
+   "2014": 160396,
+   "2015": 77821,
+   "2016": 24582,
+   "2017": 31638,
+   "2018": 91060,
+   "2019": 37084,
+   "2020": 45409,
+   "2021": 54225,
+   "2022": 46594,
+   "2023": 65716,
+   "2024": 36571,
+   "2025": 51421
+  }
+ },
+ "typical": {
+  "scott": 1341,
+  "shasta": 4849,
+  "bogus": 1798,
+  "basin": 46002
+ }
+}

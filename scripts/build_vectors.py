@@ -46,6 +46,11 @@ st=lambda n,m:L[n].interpolate(m)
 ig=sn(-122.4353,41.9336,'Klamath River')
 pts=dict(shasta=st('Shasta River',183),scott=st('Scott River',18*1609.34),bogus=st('Bogus Creek',400),jenny=st('Jenny Creek',60),shovel=st('Shovel Creek',30),
  sonar=K.interpolate(K.project(ig)-700),trinity=sn(-123.64,41.03,'Trinity River'))
+# middle of each area, for nest surveys and last year's whole run
+KT=nearest_points(K,Point(L['Trinity River'].coords[0]))[0];T=L['Trinity River'];lw=sn(-122.7929,40.7279,'Trinity River');k=lambda p:K.project(p)
+sh=nearest_points(K,Point(L['Shasta River'].coords[0]))[0];hc=sn(-123.3806,41.7929,'Klamath River');cp=sn(-122.3336,41.9797,'Klamath River')
+areas=dict(lower=K.interpolate(k(KT)*.55),trinity=T.interpolate(T.project(lw)*.72),trincreeks=st('North Fork Trinity River',14000),trinhatch=lw,salmon=st('Salmon River',14000),midcreeks=K.interpolate((k(KT)+k(hc))/2),
+ middle=K.interpolate((k(sh)+k(hc))/2),scott=pts['scott'],shasta=pts['shasta'],bogus=pts['bogus'],hatch=K.interpolate(k(cp)-3500),upcreeks=pts['jenny'],upper=K.interpolate(k(pts['shovel'])+9000),spencer=st('Spencer Creek',1500),keno=K.interpolate(k(sn(-121.9489,42.1342,'Klamath River'))+7000))
 dams={'Iron Gate':ig,'Copco 1':sn(-122.3336,41.9797,'Klamath River'),'Copco 2':sn(-122.3560,41.9735,'Klamath River'),'J.C. Boyle':sn(-122.0497,42.1226,'Klamath River'),
  'Keno':sn(-121.9489,42.1342,'Klamath River'),'Link River':sn(-121.8013,42.2343,'Klamath River'),'Lewiston':sn(-122.7929,40.7279,'Trinity River')}
 far=sn(-121.27,42.44,'Sprague River')
@@ -64,6 +69,6 @@ lake={'Upper Klamath Lake':(-121.90,42.39,60),'Trinity Lake':(-122.72,40.87,40),
 town={'Yreka':(-122.6345,41.7354),'Klamath Falls':(-121.7817,42.2249),'Happy Camp':(-123.3806,41.7929),'Orleans':(-123.5409,41.3018),'Hoopa':(-123.6745,41.0504),'Weaverville':(-122.9420,40.7310),'Fort Jones':(-122.8400,41.6079),'Klamath':(-124.0384,41.5265),'Chiloquin':(-121.8656,42.5776),'Somes Bar':(-123.4756,41.3760)}
 json.dump(dict(rivers={n:pl(l,12) for n,l in L.items()},reopened=[pl(l,12) for l in reop],basin=[px(Point(c)) for c in bp.exterior.simplify(40).coords]),open(out.replace('map.json','map-fine.json'),'w'),separators=(',',':'))
 json.dump(dict(box=F['basin'],tile=F['tile'],tiles=F['tiles'],lakes={k:px(P(*v[:2]))+[v[2]] for k,v in lake.items()},state=px(P(-123.72,42.0)),w=F['w'],h=F['h'],mpp=F['res'],rivers={n:pl(l) for n,l in L.items()},reopened=[pl(l) for l in reop],basin=[px(Point(c)) for c in bp.exterior.simplify(300).coords],border=[px(Point(c)) for c in sl.coords],
- stations={k:px(p) for k,p in pts.items()},dams={k:px(p)+[dirn(p,L['Trinity River'] if k=='Lewiston' else K)] for k,p in dams.items()},far=px(far),
+ stations={k:px(p) for k,p in pts.items()},areas={k:px(p) for k,p in areas.items()},dams={k:px(p)+[dirn(p,L['Trinity River'] if k=='Lewiston' else K)] for k,p in dams.items()},far=px(far),
  gauges={k:px(nearest_points(L[ga[k]],P(*v))[0]) for k,v in gl.items()},peaks={k:px(P(*v[:2]))+[v[2]] for k,v in place.items()},towns={k:px(P(*v)) for k,v in town.items()}),open(out,'w'),separators=(',',':'))
 print({n:round(l.length/1609.34) for n,l in L.items()});print({k:round(K.project(p)/1609.34) for k,p in dams.items() if k!='Lewiston'})
