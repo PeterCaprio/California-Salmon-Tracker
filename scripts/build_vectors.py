@@ -53,15 +53,17 @@ def dirn(p,l):
     s=l.project(p);a,b=l.interpolate(max(0,s-500)),l.interpolate(s+500);return round(float(np.degrees(np.arctan2(-(b.y-a.y),b.x-a.x))),1)
 cut=lambda l,a,b:substring(l,l.project(a),l.project(b))
 spm=Point(L['Sprague River'].coords[0]);reop=[cut(K,ig,Point(K.coords[-1])),cut(L['Williamson River'],Point(L['Williamson River'].coords[0]),spm),cut(L['Sprague River'],spm,far)]
-pl=lambda l:[px(Point(c)) for c in l.simplify(130).coords]
+pl=lambda l,t=130:[px(Point(c)) for c in l.simplify(t).coords]
 b=gpd.GeoSeries([shape(json.load(open(geo+'/basin.json'))['features'][0]['geometry'])],crs=4326).to_crs(32610)[0]
 bp=max(b.geoms,key=lambda a:a.area) if hasattr(b,'geoms') else b
-sl=LineString([fw(x,42.0) for x in np.linspace(-124.6,-120.0,40)])
+sl=LineString([fw(x,42.0) for x in np.linspace(-124.21,-118.4,60)])
 ga={'11530500':('Klamath River'),'11530000':('Trinity River'),'11523000':('Klamath River'),'11519500':('Scott River'),'11517500':('Shasta River'),'11516530':('Klamath River'),'11509500':('Klamath River')}
 gl={'11530500':(-123.97948,41.51093),'11530000':(-123.67363,41.04982),'11523000':(-123.53446,41.30343),'11519500':(-123.01501,41.64066),'11517500':(-122.59556,41.82288),'11516530':(-122.44417,41.92788),'11509500':(-121.96223,42.13320)}
-place={'Mount Shasta':(-122.1949,41.4092,'14,179 ft'),'Mount McLoughlin':(-122.3155,42.4445,'9,495 ft'),'Thompson Peak':(-123.0467,41.0004,'')}
+place={'Mount Shasta':(-122.1949,41.4092,'14,179 ft'),'Mount McLoughlin':(-122.3155,42.4445,'9,495 ft'),'Thompson Peak':(-123.0467,41.0004,''),'Mount Eddy':(-122.4790,41.3196,''),'Preston Peak':(-123.6110,41.8348,'')}
+lake={'Upper Klamath Lake':(-121.90,42.39,60),'Trinity Lake':(-122.72,40.87,40),'Clear Lake':(-121.13,41.86,45),'Tule Lake':(-121.53,41.90,35),'Crater Lake':(-122.106,42.944,40)}
 town={'Yreka':(-122.6345,41.7354),'Klamath Falls':(-121.7817,42.2249),'Happy Camp':(-123.3806,41.7929),'Orleans':(-123.5409,41.3018),'Hoopa':(-123.6745,41.0504),'Weaverville':(-122.9420,40.7310),'Fort Jones':(-122.8400,41.6079),'Klamath':(-124.0384,41.5265),'Chiloquin':(-121.8656,42.5776),'Somes Bar':(-123.4756,41.3760)}
-json.dump(dict(w=F['w'],h=F['h'],mpp=F['res'],rivers={n:pl(l) for n,l in L.items()},reopened=[pl(l) for l in reop],basin=[px(Point(c)) for c in bp.exterior.simplify(300).coords],border=[px(Point(c)) for c in sl.coords],
+json.dump(dict(rivers={n:pl(l,12) for n,l in L.items()},reopened=[pl(l,12) for l in reop],basin=[px(Point(c)) for c in bp.exterior.simplify(40).coords]),open(out.replace('map.json','map-fine.json'),'w'),separators=(',',':'))
+json.dump(dict(box=F['basin'],tile=F['tile'],tiles=F['tiles'],lakes={k:px(P(*v[:2]))+[v[2]] for k,v in lake.items()},state=px(P(-123.72,42.0)),w=F['w'],h=F['h'],mpp=F['res'],rivers={n:pl(l) for n,l in L.items()},reopened=[pl(l) for l in reop],basin=[px(Point(c)) for c in bp.exterior.simplify(300).coords],border=[px(Point(c)) for c in sl.coords],
  stations={k:px(p) for k,p in pts.items()},dams={k:px(p)+[dirn(p,L['Trinity River'] if k=='Lewiston' else K)] for k,p in dams.items()},far=px(far),
  gauges={k:px(nearest_points(L[ga[k]],P(*v))[0]) for k,v in gl.items()},peaks={k:px(P(*v[:2]))+[v[2]] for k,v in place.items()},towns={k:px(P(*v)) for k,v in town.items()}),open(out,'w'),separators=(',',':'))
 print({n:round(l.length/1609.34) for n,l in L.items()});print({k:round(K.project(p)/1609.34) for k,p in dams.items() if k!='Lewiston'})
