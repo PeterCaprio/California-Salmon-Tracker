@@ -40,6 +40,11 @@ for n,t in par.items():
     m=mouth(n,t);L[n]=main([n],m,head(n,m))
 wm=min(ends('Williamson River'),key=lambda p:p.distance(P(-121.96,42.47)));L['Williamson River']=main(['Williamson River'],wm,head('Williamson River',wm))
 wd=min(ends('Wood River'),key=lambda p:p.distance(P(-121.98,42.59)));L['Wood River']=main(['Wood River'],wd,head('Wood River',wd))
+# end the lake's inflows at the shore (180 m back, to clear the line's width), not out in the lake
+_lk=[shape(f['geometry']) for f in json.load(open(geo+'/lakes.json'))['features'] if f['properties'].get('GNIS_NAME',f['properties'].get('gnis_name')) in('Upper Klamath Lake','Agency Lake')]
+_lk=gpd.GeoSeries(_lk,crs=4326).to_crs(32610).buffer(0).union_all().buffer(180)
+for n in('Williamson River','Wood River'):
+    d=L[n].difference(_lk);L[n]=max(getattr(d,'geoms',[d]),key=lambda a:a.length);print(n,'trimmed to',round(L[n].length/1000,1),'km')
 lr=ends('Lost River');L['Lost River']=main(['Lost River'],min(lr,key=lambda p:p.distance(P(-121.50,41.93))),max(lr,key=lambda p:p.distance(P(-121.50,41.93))))
 sn=lambda lo,la,n:nearest_points(L[n],P(lo,la))[0]
 st=lambda n,m:L[n].interpolate(m)
