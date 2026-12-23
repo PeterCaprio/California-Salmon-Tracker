@@ -1,28 +1,27 @@
 {
  "season": 2026,
  "text": {
-  "sub": "The 2026 run, mid-December",
   "counted": "December 10",
   "states": [
    [
     "Chinook",
-    "Busy on the Trinity, thin upriver",
-    "More nests than last year on the Trinity. Far fewer fish near the old dams."
+    "Mixed",
+    "More nests than last year on the Trinity. Fewer fish than last year at all five upriver stations."
    ],
    [
     "Coho",
-    "Strong, and still arriving",
-    "Nearly all of those counted are in the Scott."
+    "Above last year",
+    "Nearly all of those counted are in the Scott River."
    ],
    [
     "Steelhead",
-    "Just getting started",
+    "Early in the run",
     "The first winter fish are showing up."
    ],
    [
-    "The river",
-    "Low for December",
-    "A good rain would help fish move."
+    "River flow",
+    "Low",
+    "Below normal at every gauge."
    ]
   ],
   "bars": {
@@ -286,7 +285,7 @@
      "first week of December"
     ]
    ],
-   "note": "Survey crews walk and float the river counting nests. A few of these are coho."
+   "note": "Counted by survey crews. Includes some coho."
   },
   "middle": {
    "name": "Middle Klamath",
@@ -402,10 +401,10 @@
   "trinity": 2312
  },
  "notes": {
-  "shasta": "Cold springs off Mount Shasta feed it all year, which makes it one of the best salmon rivers in the basin.",
-  "jenny": "A small creek, open to salmon again only since 2024. Most fish that pass the old dam spawn in the main river instead.",
-  "shovel": "A small creek, open to salmon again only since 2024.",
-  "bogus": "A small creek just below the old Iron Gate Dam.",
+  "shasta": "Fed year-round by cold springs. Historically one of the most productive salmon rivers in the basin.",
+  "jenny": "Small creek, reopened to salmon in 2024. Most fish above the old dam spawn in the main river.",
+  "shovel": "Small creek, reopened to salmon in 2024.",
+  "bogus": "Small creek just below the old Iron Gate Dam.",
   "scott": "Nearly all the coho counted this fall are here."
  },
  "years": {
