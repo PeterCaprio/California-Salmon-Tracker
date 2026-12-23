@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:13px;c
 </div>
 
 <section><div class="head"><div><h2>2026 and 2025 counts</h2><p class="lede" id="sl"></p></div><div class="seg" id="sp2" role="group" aria-label="Species in the charts"></div></div>
-<div class="two"><div><div class="keys"><span><i class="a"></i>2026</span><span><i class="b"></i>2025</span></div><div class="chart" id="season" style="height:330px"></div></div>
+<div class="two"><div><div class="keys"><span><i class="a"></i>2026</span><span id="k25"><i class="b"></i>2025</span></div><div class="chart" id="season" style="height:330px"></div></div>
 <div><h3 class="sub" id="bt"></h3><div class="bars" id="bars"></div></div></div></section>
 
 <section><h2>Last year’s run by area</h2><p class="lede">Adult fall Chinook that reached spawning grounds and hatcheries in <span id="ay"></span>, from the ocean upstream.</p>
@@ -118,7 +118,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:13px;c
 <section><div class="head"><div><h2>Year by year</h2><p class="lede" id="yl"></p></div><div class="seg" id="yr" role="group" aria-label="River"></div></div>
 <div class="chart" id="years" style="height:340px"></div>
 <details><summary>See the numbers</summary><div class="tb"><table id="yt"></table></div></details>
-<h3 class="sub" style="margin:34px 0 0">Chinook past the old Iron Gate Dam</h3><div class="above" id="above"></div></section>
+<h3 class="sub" style="margin:34px 0 0">Chinook past the old Iron Gate Dam</h3><div class="above" id="above"></div><p class="fn">Sonar estimates, jacks included. The area totals above count adults only, by other methods, so the two do not match.</p></section>
 
 <section><h2>Current River Levels</h2><p class="lede">Since September 1. The shaded band is the normal range for each date.</p><div class="gs" id="gs"></div><p class="fn" id="gnote"></p></section>
 
@@ -139,11 +139,12 @@ footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:13px;c
 <tr><td>River flow</td><td>Within an hour or so</td></tr><tr><td>Nest surveys</td><td>Every week or two in season</td></tr><tr><td>Station counts</td><td>Weekly in season, about a day behind</td></tr><tr><td>Basin total</td><td>First estimate the next March</td></tr><tr><td>Final station counts</td><td>The next July to October</td></tr><tr><td>Final sonar count</td><td>The next August to December</td></tr></table>
 <p class="fn">Based on how the 2025 season was published. </p></section>
 <section><h2>Reading the numbers</h2>
-<p>Station counts are adults that passed upstream, minus those that came back down. They miss fish that spawn below the station and fish that pass while a station is out of the water.</p>
+<p>Station counts are fish that passed upstream, minus those that came back down. Chinook counts include jacks, young males that return a year or more early. The yearly and area totals count adults only. In 2025 jacks were about 40% of the Scott River run and 5% of the Shasta’s.</p>
+<p>Station counts have gaps. They miss fish that spawn below the station and fish that pass while a station is out of the water.</p>
 <p>The five stations see only part of the run, all of it upriver. The lower Klamath has no live count. Yurok Tribe and state crews track the catch there, and those numbers come out the next spring. The lower Trinity weir’s weekly counts go out by email and are not included.</p>
 <p>A nest is not a fish. Survey crews usually figure two adults per nest, and nest circles on the map are sized that way. Trinity nests include some coho, sorted out after the season. High water keeps crews off some stretches in some weeks, so year-to-year nest counts are a rough guide.</p>
 <p>Last year’s area numbers mix station counts, nest surveys and carcass surveys. Circles sit near the middle of each area. The sonar count at the old Iron Gate Dam is a separate estimate and does not match these areas exactly.</p>
-<p>Chinook are compared with the same week last year. Coho and steelhead are compared with all of last season, because last year’s early counts were later revised.</p>
+<p>Chinook are charted against the same week last year. Coho and steelhead are not, because last year’s early counts missed many fish. Their full counts from last season are given in the notes instead.</p>
 <p>“Typical” is the middle value of the last ten yearly totals. For the Scott that includes fish below the station.</p></section>
 <section><h2>Map</h2>
 <p><b>Terrain:</b> AWS Terrain Tiles (SRTM and USGS 3DEP). <b>Land cover:</b> ESA WorldCover 2021. Forest is one class in the source; its greens here change with elevation and are not a survey of forest type.</p>
@@ -311,9 +312,9 @@ function drawMap(){size();layout()}
 function pick(k){sel=k===sel?null:k;$('card')?.remove();if(sel){const c=document.createElement('div');c.id='card';let h;
  if(mode==='last'){const a=D.areas.find(a=>a[0]===k);h=`<h3>${a[1]}</h3><p style="color:inherit;font-size:17px">${fmt(a[2])} adult Chinook in ${D.areasYear}</p>`+(D.notes[k]?`<p>${D.notes[k]}</p>`:'')}
  else if(k.startsWith('n_')){const n=D.nests[k.slice(2)];h=`<h3>${n.name}</h3><table><tr><th></th><th>2026</th><th>2025</th></tr><tr><td>Nests</td><td>${fmt(n.v)}</td><td>${n.last==null?'n/a':fmt(n.last)}</td></tr></table><p>${n.note} Counted through ${n.through}.</p>`}
- else{const s=D.stations[k],row=n=>`<tr><td>${SP[n]}</td><td>${fmt(s[n][0])}</td><td>${s[n][1]==null?'n/a':fmt(s[n][1])}</td></tr>`;h=`<h3>${s.name}</h3><table><tr><th></th><th>2026</th><th>2025</th></tr>${Object.keys(SP).map(row).join('')}</table>${D.notes[k]?`<p>${D.notes[k]}</p>`:''}<p>Counted through ${s.through}. Last year’s coho and steelhead are full-season totals.</p>`}
+ else{const s=D.stations[k],row=n=>`<tr><td>${SP[n]}</td><td>${fmt(s[n][0])}</td><td>${pair(n)?s[n][1]==null?'n/a':fmt(s[n][1]):''}</td></tr>`,old=Object.keys(SP).filter(n=>!pair(n)&&s[n][1]!=null).map(n=>fmt(s[n][1])+' '+SP[n].toLowerCase());h=`<h3>${s.name}</h3><table><tr><th></th><th>2026</th><th>2025</th></tr>${Object.keys(SP).map(row).join('')}</table>${D.notes[k]?`<p>${D.notes[k]}</p>`:''}<p>Counted through ${s.through}. Chinook include jacks.${old.length?` All of last season: ${old.join(', ')}.`:''}</p>`}
  c.innerHTML='<button aria-label="Close">×</button>'+h;c.querySelector('button').onclick=()=>pick(k);$('map').append(c);place()}layout()}
-function setMode(k){if(sel)pick(sel);mode=k;seg($('mode'),{now:'This Fall',last:'Last Year’s Run'},mode,setMode);$('sp').hidden=mode==='last';$('kn').style.display=mode==='now'&&sp==='chinook'?'':'none';$('mapnote').textContent=mode==='last'?`Adult Chinook in ${D.areasYear}, preliminary`:`Adults counted through ${D.text.counted}`;drawMap()}
+function setMode(k){if(sel)pick(sel);mode=k;seg($('mode'),{now:'This Fall',last:'Last Year’s Run'},mode,setMode);$('sp').hidden=mode==='last';$('kn').style.display=mode==='now'&&sp==='chinook'?'':'none';$('mapnote').textContent=mode==='last'?`Adult Chinook in ${D.areasYear}, preliminary`:`Station counts through ${D.text.counted}`;drawMap()}
 function words(){const T=D.text;$('sub').textContent=d3.timeFormat('%B %-d, %Y')(new Date(D.asof+'T00:00'));$('state').innerHTML=T.states.map(([a,b,c])=>`<div><dt>${a}</dt><dd><div class="s" style="border:0;padding:0">${b}</div><p>${c}</p></dd></div>`).join('');$('ay').textContent=D.areasYear;
  $('gnote').textContent='Flow in cubic feet per second, USGS gauges, '+d3.timeFormat('%B %-d')(new Date(d3.max(D.gauges,g=>g.at)))+'.';
  const mx=d3.max(D.areas,a=>a[2]);$('areas').innerHTML=[...d3.group(D.areas,a=>a[3])].map(([n,l])=>`<div><h3>${n}<span>${fmt(d3.sum(l,a=>a[2]))}</span></h3>${l.map(a=>`<div class="ar"><span>${a[1]}</span><i style="width:${a[2]/mx*100}%"></i><u>${fmt(a[2])}</u></div>`).join('')}</div>`).join('');
@@ -321,17 +322,18 @@ function words(){const T=D.text;$('sub').textContent=d3.timeFormat('%B %-d, %Y')
 
 /* ---------- charts ---------- */
 const axis=(g,y,w,ml,n=4)=>{for(const t of y.ticks(n)){g.append('path').attr('d',`M${ml},${y(t)}H${w}`).attr('stroke','var(--line)').attr('stroke-width',t?.7:1.2);g.append('text').attr('x',ml-8).attr('y',y(t)+4).attr('text-anchor','end').text(fmt(t))}};
-function season(){const el=$('season'),h=330;if(!el.clientWidth)return;const [g,w]=sv(el,h),s=sp==='steelhead'?null:D.weekly[sp];
+const pair=n=>D.lastYear[n]==='same week';
+function season(){$('k25').style.display=pair(sp)?'':'none';const el=$('season'),h=330;if(!el.clientWidth)return;const [g,w]=sv(el,h),s=D.weekly[sp]&&(pair(sp)?D.weekly[sp]:{2026:D.weekly[sp]['2026']});
  if(!s){g.append('text').attr('x',0).attr('y',40).text('No weekly record for steelhead yet.');return}
  const ml=46,x=d3.scaleTime([sp==='coho'?day('10-25'):day('09-05'),d3.max(Object.values(s).flat(),d=>d3.timeDay.offset(day(d[0]),6))],[ml,w-8]),y=d3.scaleLinear([0,d3.max(Object.values(s).flat(),d=>d[1])*1.1],[h-28,12]);axis(g,y,w,ml);
  for(const t of x.ticks(w<460?d3.timeMonth:d3.timeWeek.every(2)))g.append('text').attr('x',x(t)).attr('y',h-6).attr('text-anchor','middle').text(d3.timeFormat(w<460?'%b':'%b %-d')(t));
  const ln=d3.line(d=>x(day(d[0])),d=>y(d[1])).curve(d3.curveMonotoneX);
- for(const[k,c]of[['2025','--last'],['2026','--fish']]){g.append('path').attr('d',ln(s[k])).attr('fill','none').attr('stroke',`var(${c})`).attr('stroke-width',k==='2026'?3:2);for(const d of s[k])g.append('circle').attr('cx',x(day(d[0]))).attr('cy',y(d[1])).attr('r',4).attr('fill',`var(${c})`).attr('stroke','var(--bg)').attr('stroke-width',2)}
- const pts=['2025','2026'].flatMap(k=>s[k].map(d=>[x(day(d[0])),y(d[1]),k,d]));
+ for(const[k,c]of[['2025','--last'],['2026','--fish']].filter(a=>s[a[0]])){g.append('path').attr('d',ln(s[k])).attr('fill','none').attr('stroke',`var(${c})`).attr('stroke-width',k==='2026'?3:2);for(const d of s[k])g.append('circle').attr('cx',x(day(d[0]))).attr('cy',y(d[1])).attr('r',4).attr('fill',`var(${c})`).attr('stroke','var(--bg)').attr('stroke-width',2)}
+ const pts=Object.keys(s).flatMap(k=>s[k].map(d=>[x(day(d[0])),y(d[1]),k,d]));
  g.append('rect').attr('width',w).attr('height',h).attr('fill','transparent').on('pointermove pointerdown',e=>{const[a,b]=d3.pointer(e),p=d3.least(pts,p=>Math.hypot(p[0]-a,p[1]-b));tip(el,p[0],p[1],[`${d3.timeFormat('%b %-d')(day(p[3][0]))}, ${p[2]}`,`${fmt(p[3][1])} ${SP[sp]}`])}).on('pointerleave',()=>tip(el))}
-function bars(){const full=sp!=='chinook';$('bt').textContent=full?'By station, against all of last season':'By station, same week last year';const mx=d3.max(Object.values(D.stations).flatMap(s=>s[sp]));
- $('sl').textContent={chinook:'Adult Chinook at the five counting stations.',coho:'Adult coho at the Scott River station, where nearly all are counted.',steelhead:'Adult steelhead at the five counting stations.'}[sp];
- $('bars').innerHTML=Object.entries(D.stations).map(([k,s])=>`<div class="bar"><div class="t"><b>${s.name}</b><span>${sp==='chinook'&&D.typical[k]?'typical year '+fmt(D.typical[k]):''}</span></div>${[0,1].map(i=>`<div class="r"><i class="${'ab'[i]}" style="width:${s[sp][i]?s[sp][i]/mx*100:0}%"></i><u>${s[sp][i]==null?'n/a':fmt(s[sp][i])}</u></div>`).join('')}</div>`).join('')+`<p class="fn" style="margin:0">${D.text.bars[sp]}</p>`}
+function bars(){const two=pair(sp)?[0,1]:[0];$('bt').textContent=two[1]?'By station, same week last year':'By station, so far';const mx=d3.max(Object.values(D.stations).flatMap(s=>two.map(i=>s[sp][i])));
+ $('sl').textContent={chinook:'Chinook at the five counting stations, jacks included.',coho:'Adult coho at the Scott River station, where nearly all are counted.',steelhead:'Adult steelhead at the five counting stations.'}[sp];
+ $('bars').innerHTML=Object.entries(D.stations).map(([k,s])=>`<div class="bar"><div class="t"><b>${s.name}</b></div>${two.map(i=>`<div class="r"><i class="${'ab'[i]}" style="width:${s[sp][i]?s[sp][i]/mx*100:0}%"></i><u>${s[sp][i]==null?'n/a':fmt(s[sp][i])}</u></div>`).join('')}</div>`).join('')+`<p class="fn" style="margin:0">${D.text.bars[sp]}</p>`}
 function years(){const el=$('years'),h=340;if(!el.clientWidth)return;const [g,w]=sv(el,h),d=Object.entries(D.years[river]).map(([a,b])=>[+a,b]),ml=60,x=d3.scaleBand(d3.range(1978,2027),[ml,w]).padding(.22),y=d3.scaleLinear([0,d3.max(d,q=>q[1])*1.02],[h-28,58]);
  $('yl').textContent=river==='basin'?'Adult fall Chinook returning to the whole basin.':`Adult fall Chinook spawning in ${river==='bogus'?'Bogus Creek':'the '+D.stations[river].name}.`;axis(g,y,w,ml);
  const a=x(2023)+x.bandwidth()+x.step()*.11;g.append('rect').attr('x',x(2024)-x.step()*.11).attr('y',44).attr('width',w-x(2024)+x.step()*.11).attr('height',h-28-44).attr('fill','var(--band)').attr('fill-opacity',.6);

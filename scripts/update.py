@@ -14,6 +14,7 @@ def need(ok,msg):
 need(sum(a[2] for a in C['areas'])==C['areasTotal'],'areas do not add up to areasTotal')
 for k,s in C['stations'].items():
     for sp in('chinook','coho','steelhead'): need(all(v is None or isinstance(v,int) and v>=0 for v in s[sp]),f'{k} {sp}')
+for sp in('chinook','coho','steelhead'): need(C.get('lastYear',{}).get(sp) in('same week','full season'),f'lastYear.{sp} must say "same week" or "full season"')
 for sp,y in C['weekly'].items():
     for yr,w in y.items():
         need([d for d,_ in w]==sorted({d for d,_ in w}),f'weekly {sp} {yr} dates');need(all(a[1]-b[1]<=max(10,a[1]*.05) for a,b in zip(w,w[1:])),f'weekly {sp} {yr} drops by more than 5%')

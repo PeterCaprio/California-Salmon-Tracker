@@ -11,7 +11,7 @@
    [
     "Coho",
     "Above last year",
-    "Nearly all of those counted are in the Scott River."
+    "Already more than all of last season. Nearly all of those counted are in the Scott River."
    ],
    [
     "Steelhead",
@@ -25,9 +25,9 @@
    ]
   ],
   "bars": {
-   "chinook": "2026 through December 10, 2025 through December 4. Final count pending.",
-   "coho": "2026 so far. Final count pending. Last year’s early counts missed many fish.",
-   "steelhead": "2026 so far. Final count pending."
+   "chinook": "Jacks included. 2026 through December 10, 2025 through December 4. Final count pending.",
+   "coho": "2026 so far. Final count pending. Last season’s full count at the Scott was 509.",
+   "steelhead": "2026 so far. Final count pending. Last season’s full counts were 557 at the Scott and 208 at the Shasta."
   }
  },
  "stations": {
@@ -614,5 +614,10 @@
   "shasta": 4849,
   "bogus": 1798,
   "basin": 46002
+ },
+ "lastYear": {
+  "chinook": "same week",
+  "coho": "full season",
+  "steelhead": "full season"
  }
 }
