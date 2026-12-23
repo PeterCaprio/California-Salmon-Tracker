@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klamath salmon</title>
+<meta name="claude:search" content="A tracker for salmon and steelhead returning to the Klamath River basin. Shows a shaded-relief map with counting stations and former dam sites, this season against last, yearly totals since 1978 with dam removal marked, and river flow. Wall-map look in warm paper, green and rust. Also: fish count dashboard, river conditions page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F3ECD9,#1E1B16);--panel:light-dark(#F8F3E5,#27231C);--ink:light-dark(#2E2A22,#EFE7D3);--ink2:light-dark(#5A5242,#B9AF9A);
+--line:light-dark(#CFC3A6,#474033);--fish:light-dark(#A3431F,#D9703F);--last:light-dark(#1F73A8,#3F92CC);--band:light-dark(#DDD1B4,#3A3429);--water:light-dark(#3F6E82,#8FB4C1);
+--disp:"Cormorant Garamond",Georgia,serif;--caps:Cinzel,"Cormorant Garamond",Georgia,serif;--ui:"Source Sans 3",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui);overflow-x:clip}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(20px,3vw)}
+header{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding-block:22px 16px}
+h1{font:700 clamp(27px,3.6vw,42px)/1.05 var(--caps);letter-spacing:.05em;margin:0}
+header p{margin:0;font:italic 500 21px/1.2 var(--disp);color:var(--fish)}
+nav{margin-left:auto;display:flex;gap:4px}
+nav a{color:var(--ink2);text-decoration:none;padding:10px 12px;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current=page]{color:var(--ink);border-color:var(--fish)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--last);outline-offset:2px}
+[hidden]{display:none!important}
+.hero{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;padding-bottom:52px}
+.state{margin:0;display:grid;gap:20px;position:sticky;top:24px}
+.state div{border-top:1px solid var(--line);padding-top:14px}
+.state dt{color:var(--ink2);font-size:15px}
+.state dd{margin:0}
+.state .s{font:600 29px/1.1 var(--disp);margin:1px 0 5px}
+.state p{margin:0;color:var(--ink2)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.seg button{font:16px var(--ui);color:var(--ink2);background:none;border:0;padding:0 15px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--fish);color:light-dark(#fff,#1E1B16)}
+.mapbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:12px}
+.mapbar span{color:var(--ink2);font-size:14px}
+/* the map keeps its daylight paper colours in both themes */
+#map{position:relative;width:100%;height:min(88vh,104vw,900px);min-height:380px;overflow:hidden;background:#D9D3C0;outline:1px solid #6A5640;outline-offset:3px;border:2px solid #5A4A33;color:#2E2A22;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#map:active{cursor:grabbing}#map.zoomed,#map.full{touch-action:none}
+#map.full{position:fixed;inset:0;width:auto;height:auto;z-index:50;border:0;outline:0}.lock{overflow:hidden}
+#cv,#map>#ov{position:absolute;inset:0;width:100%;height:100%;display:block}
+.in{animation:in .22s ease-out}@keyframes in{from{opacity:0}}
+#hint{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);background:#2E2A22E6;color:#F7F2E4;padding:8px 16px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#hint.on{opacity:1}
+#map>.ctl{position:absolute;top:160px;left:12px;flex-direction:column;align-items:flex-start}#map>.ctl .seg{background:#F7F2E4;border-color:#6A5640}#map>.ctl button{color:#5A5242}#map>.ctl button[aria-pressed=true]{background:#8E3B1E;color:#fff}
+#map text{paint-order:stroke;stroke:#F7F2E4;stroke-opacity:.82;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.st{cursor:pointer}.st:focus{outline:none}.st:focus-visible circle.hit{stroke:#1F73A8;stroke-width:2.5}.st:hover .dot{fill-opacity:1;stroke-width:2.5}
+#zoom{position:absolute;right:12px;top:12px;display:grid;border:1px solid #6A5640;border-radius:4px;overflow:hidden}
+#zoom button{width:44px;height:44px;border:0;background:#F7F2E4;color:#2E2A22;font:24px/1 var(--ui);cursor:pointer}
+#zoom button+button{border-top:1px solid #CFC3A6}#zoom button:hover{background:#EADFC4}
+#zoom #zr{font-size:14px;display:none}.zoomed #zoom #zr{display:block}#zoom button:disabled{color:#B5AA8E;cursor:default;background:#F7F2E4}#zoom svg{position:static;width:18px;height:18px;margin:auto}
+#key{position:absolute;left:12px;top:12px;background:#F7F2E4EE;border:1px solid #6A5640;padding:10px 14px 11px;font-size:14px;line-height:1.25}
+#key div{display:flex;align-items:center;gap:9px;padding:2px 0}#key svg{position:static;width:30px;height:18px;flex:none}
+#card{position:absolute;right:12px;bottom:12px;width:250px;background:#F7F2E4F5;border:1px solid #6A5640;padding:12px 16px 14px}
+#card h3{font:700 23px/1.1 var(--disp);margin:0 0 6px;padding-right:26px}
+#card table{width:100%;border-collapse:collapse;font-size:15px}#card td,#card th{padding:3px 0;text-align:right;font-weight:400}#card th{color:#5A5242}#card td:first-child,#card th:first-child{text-align:left}#card td:nth-child(2){font-weight:600;color:#8E3B1E}
+#card p{margin:7px 0 0;color:#5A5242;font-size:14px;line-height:1.35}
+#card button{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:#5A5242;font-size:22px;cursor:pointer}
+section{border-top:1px solid var(--line);padding-block:38px 44px}
+h2{font:700 clamp(28px,3vw,36px)/1.08 var(--disp);margin:0 0 6px}
+.lede{margin:0 0 22px;color:var(--ink2);max-width:62ch}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end;margin-bottom:18px}.head .lede{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,60px)}
+h3.sub{font:600 23px/1.15 var(--disp);margin:0 0 12px}
+.chart{position:relative;width:100%}.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart text,.g text{fill:var(--ink2);font:14px var(--ui)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:5px 10px;border-radius:3px;font-size:14px;line-height:1.35;white-space:nowrap;z-index:3}
+.bars{display:grid;gap:17px}
+.bar b{font-weight:600}.bar .t{display:flex;justify-content:space-between;gap:12px}.bar .t span{color:var(--ink2);font-size:14px}
+.bar .r{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;align-items:center;height:16px;font-size:14px;margin-top:4px}
+.bar .r i{display:block;height:11px;border-radius:0 3px 3px 0;min-width:2px}.bar .r u{text-decoration:none;text-align:right}
+.a{background:var(--fish)}.b{background:var(--last)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink2);margin-bottom:14px}.keys i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.above{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:12px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--ink2);padding:10px 0}.tb{max-height:320px;overflow:auto;border:1px solid var(--line)}.tb table{border-collapse:collapse;width:100%}.tb td,.tb th{padding:5px 14px;text-align:right;border-bottom:1px solid var(--line)}.tb th{position:sticky;top:0;background:var(--panel)}.mo{position:relative;height:20px}.mo span{position:absolute}
+.above b{display:block;font:600 clamp(23px,3vw,34px)/1.1 var(--disp)}.above span{color:var(--ink2);font-size:15px}.above .w{font-size:21px;font-style:italic;font-weight:500;color:var(--ink2)}
+.gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px 34px}
+.g .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.g .n{font:600 21px/1.15 var(--disp)}.g .c{font-size:14px;color:var(--ink2)}.g svg{display:block;width:100%;height:74px;margin-top:6px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(28px,4vw,60px)}.areas h3{font:600 21px/1.15 var(--disp);margin:0 0 8px;display:flex;justify-content:space-between;gap:12px}.areas h3 span{font:400 15px var(--ui);color:var(--ink2);align-self:end}
+.ar{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:15px;line-height:1.25;padding:3px 0}.ar i{display:block;height:11px;border-radius:0 3px 3px 0;min-width:2px;background:var(--fish)}.ar u{text-decoration:none;text-align:right}
+.ctl [hidden]{display:none}.ctl{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.areas{grid-template-columns:minmax(0,1fr)}.ar{grid-template-columns:minmax(0,150px) minmax(0,1fr) 50px}}
+.fn{font-size:13px;color:var(--ink2);margin:14px 0 0}
+footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:13px;color:var(--ink2)}
+.src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(28px,5vw,70px)}
+.src section{border:0;padding-block:10px 26px}.src p{margin:0 0 11px}.src table{width:100%;border-collapse:collapse}.src td,.src th{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}.src th{color:var(--ink2);font-weight:400}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}.state{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.two,.src{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){nav{margin-left:-12px}.state{gap:14px 20px}.state .s{font-size:23px}.state p{font-size:15px}.above{grid-template-columns:repeat(2,minmax(0,1fr))}
+#key,#card{position:static;width:auto;border:0;background:none;padding:12px 0 0;color:var(--ink)}#card{position:relative;border-top:1px solid var(--line);margin-top:12px}#card th,#card p,#card button{color:var(--ink2)}#card td:nth-child(2){color:var(--fish)}#key{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#map.full #key{display:none}#map.full #card{position:absolute;left:12px;right:12px;bottom:12px;margin:0;border:1px solid #6A5640;background:#F7F2E4;color:#2E2A22;padding:12px 16px}#map.full #card :is(th,p,button){color:#5A5242}#map.full>.ctl{top:12px}.seg button{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Klamath Salmon</h1><p id="sub"></p>
+<nav aria-label="Pages"><a href="#river" id="n1">River</a><a href="#sources" id="n2">Sources</a></nav></header>
+
+<main id="main">
+<div class="hero">
+<dl class="state" id="state"></dl>
+<div>
+<div class="mapbar"><div class="ctl"><div class="seg" id="mode" role="group" aria-label="What the map shows"></div><div class="seg" id="sp" role="group" aria-label="Species on the map"></div></div><span id="mapnote"></span></div>
+<div id="map" tabindex="0" role="application" aria-label="Map of the Klamath basin with fish counting stations and former dam sites"><canvas id="cv"></canvas><svg id="ov"></svg><div id="hint">Click the map, then scroll to zoom</div>
+<div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Fill the window" title="Fill the window"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11"/></svg></button><button id="zr">Reset</button></div></div>
+</div>
+</div>
+
+<section><div class="head"><div><h2>2026 and 2025 counts</h2><p class="lede" id="sl"></p></div><div class="seg" id="sp2" role="group" aria-label="Species in the charts"></div></div>
+<div class="two"><div><div class="keys"><span><i class="a"></i>2026</span><span id="k25"><i class="b"></i>2025</span></div><div class="chart" id="season" style="height:330px"></div></div>
+<div><h3 class="sub" id="bt"></h3><div class="bars" id="bars"></div></div></div></section>
+
+<section><h2>Last year’s run by area</h2><p class="lede">Adult fall Chinook that reached spawning grounds and hatcheries in <span id="ay"></span>, from the ocean upstream.</p>
+<div class="areas" id="areas"></div><p class="fn" id="catch"></p></section>
+
+<section><div class="head"><div><h2>Year by year</h2><p class="lede" id="yl"></p></div><div class="seg" id="yr" role="group" aria-label="River"></div></div>
+<div class="chart" id="years" style="height:340px"></div>
+<details><summary>See the numbers</summary><div class="tb"><table id="yt"></table></div></details>
+<h3 class="sub" style="margin:34px 0 0">Chinook past the old Iron Gate Dam</h3><div class="above" id="above"></div><p class="fn">Sonar estimates, jacks included. The area totals above count adults only, by other methods, so the two do not match.</p></section>
+
+<section><h2>Current River Levels</h2><p class="lede">Since September 1. The shaded band is the normal range for each date.</p><div class="gs" id="gs"></div><p class="fn" id="gnote"></p></section>
+
+</main>
+
+<main id="src" hidden>
+<div class="src">
+<section><h2>Fish</h2>
+<p><b>This season and last, by week.</b> California Department of Fish and Wildlife (CDFW), Klamath River Project in-season updates, as reported by <a href="https://www.siskiyou.news/category/survey/">Siskiyou News</a>. Early December 2025 from the <a href="https://www.norcalfishreports.com/fish_reports/233571/winter-steelhead-are-starting-to-arrive!.php">Trinity River fish report</a>.</p>
+<p><b>2025 full-season counts.</b> CDFW final reports for the <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247130">Shasta</a>, <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247131">Scott</a>, <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247414">Bogus</a>, <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247716">Jenny</a> and <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247718">Shovel</a>.</p>
+<p><b>Nests this fall.</b> US Fish and Wildlife Service with the Karuk, Yurok and Hoopa Valley tribes and CDFW: <a href="https://www.fws.gov/sites/default/files/documents/2026-12/trinityreddupdate_2026_12_18.pdf">Trinity, December 18, 2026</a>, <a href="https://www.fws.gov/sites/default/files/documents/2025-12/trinityreddupdate_2025_12_19.pdf">Trinity, December 19, 2025</a>, <a href="https://fws.gov/sites/default/files/documents/2026-12/klamath-spawn-update-04dec2026_0.pdf">Klamath, December 4, 2026</a>. Preliminary.</p>
+<p><b>Last year’s run by area.</b> From the same CDFW table as the yearly totals.</p>
+<p><b>Shasta River springs.</b> <a href="https://watershed.ucdavis.edu/sites/g/files/dgvnsk8531/files/products/2021-11/Jeffres-et-al-Shasta-Longitudinal-Baseline-2010.pdf">UC Davis, 2010</a>.</p>
+<p><b>Yearly totals.</b> CDFW, <a href="https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=247955">Klamath River Basin Fall Chinook Run-size Estimates, 1978–2025</a>. 2025 is preliminary.</p>
+<p><b>Above the old Iron Gate Dam.</b> Sonar estimates, <a href="https://www.nature.com/articles/s41598-026-65437-0">Scientific Reports, 2026</a>, and <a href="https://caltrout.org/wp-content/uploads/2026/12/261202-Klamath-SONAR-Project-Report-2025_SHARE.pdf">CalTrout, 2026</a>.</p>
+<p><b>Farthest fish.</b> Beatty Gap, Sprague River, <a href="https://caltrout.org/what-we-do/projects/tracking-the-repopulation-of-fishes-after-dam-removal-on-the-klamath-river">CalTrout</a>. Position approximate.</p></section>
+<section><h2>When data arrives</h2><table><tr><th>What</th><th>Usually arrives</th></tr>
+<tr><td>River flow</td><td>Within an hour or so</td></tr><tr><td>Nest surveys</td><td>Every week or two in season</td></tr><tr><td>Station counts</td><td>Weekly in season, about a day behind</td></tr><tr><td>Basin total</td><td>First estimate the next March</td></tr><tr><td>Final station counts</td><td>The next July to October</td></tr><tr><td>Final sonar count</td><td>The next August to December</td></tr></table>
+<p class="fn">Based on how the 2025 season was published. </p></section>
+<section><h2>Reading the numbers</h2>
+<p>Station counts are fish that passed upstream, minus those that came back down. Chinook counts include jacks, young males that return a year or more early. The yearly and area totals count adults only. In 2025 jacks were about 40% of the Scott River run and 5% of the Shasta’s.</p>
+<p>Station counts have gaps. They miss fish that spawn below the station and fish that pass while a station is out of the water.</p>
+<p>The five stations see only part of the run, all of it upriver. The lower Klamath has no live count. Yurok Tribe and state crews track the catch there, and those numbers come out the next spring. The lower Trinity weir’s weekly counts go out by email and are not included.</p>
+<p>A nest is not a fish. Survey crews usually figure two adults per nest, and nest circles on the map are sized that way. Trinity nests include some coho, sorted out after the season. High water keeps crews off some stretches in some weeks, so year-to-year nest counts are a rough guide.</p>
+<p>Last year’s area numbers mix station counts, nest surveys and carcass surveys. Circles sit near the middle of each area. The sonar count at the old Iron Gate Dam is a separate estimate and does not match these areas exactly.</p>
+<p>Chinook are charted against the same week last year. Coho and steelhead are not, because last year’s early counts missed many fish. Their full counts from last season are given in the notes instead.</p>
+<p>“Typical” is the middle value of the last ten yearly totals. For the Scott that includes fish below the station.</p></section>
+<section><h2>Map</h2>
+<p><b>Terrain:</b> AWS Terrain Tiles (SRTM and USGS 3DEP). <b>Land cover:</b> ESA WorldCover 2021. Forest is one class in the source; its greens here change with elevation and are not a survey of forest type.</p>
+<p><b>Rivers and basin:</b> USGS National Hydrography Dataset and Watershed Boundary Dataset. <b>Flow:</b> <a href="https://waterdata.usgs.gov/">USGS Water Data</a>; normal range is the 25th to 75th percentile for each date.</p>
+<p>Land cover is from 2021. The Copco, Iron Gate and J.C. Boyle reservoirs, drained since, are drawn as open ground.</p>
+<p>Station, dam and town positions are approximate and set on the river line. The rust line shows reopened river along the route to the farthest fish recorded, not every stream now open.</p>
+<p>UTM zone 10N. Light from the northwest. Map by Peter Caprio. Generated with Claude Code.</p></section>
+</div></main>
+<footer>Preliminary counts. <a href="#sources">Sources and notes</a></footer>
+</div>
+
+<script src="d3.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),fmt=d3.format(','),SP={chinook:'Chinook',coho:'Coho',steelhead:'Steelhead'};
+let D,M,mode='now',sp='chinook',river='basin',sel=null;
+const on=()=>!$('main').hidden,day=s=>new Date(2026,+s.slice(0,2)-1,+s.slice(3));
+const seg=(el,items,cur,fn)=>{el.replaceChildren(...Object.entries(items).map(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>fn(k);return b}))};
+const sv=(el,h)=>{el.querySelector('svg')?.remove();const w=el.clientWidth;return[d3.select(el).append('svg').attr('viewBox',`0 0 ${w} ${h}`),w]};
+const tip=(el,x,y,html)=>{let t=el.querySelector('.tip');if(!html){t?.remove();return}if(!t){t=document.createElement('div');t.className='tip';el.append(t)}t.replaceChildren(...html.flatMap((l,i)=>i?[document.createElement('br'),l]:[l]));t.style.left=Math.max(0,Math.min(el.clientWidth-t.offsetWidth,x-t.offsetWidth/2))+'px';t.style.top=Math.max(0,y-t.offsetHeight-10)+'px'};
+
+/* ---------- routes ---------- */
+const route=()=>{const s=location.hash==='#sources';$('main').hidden=s;$('src').hidden=!s;$('n1').toggleAttribute('aria-current',!s);$('n2').toggleAttribute('aria-current',s);for(const[n,v]of[['n1',!s],['n2',s]])v?$(n).setAttribute('aria-current','page'):$(n).removeAttribute('aria-current');scrollTo(0,0);if(!s&&D){setSp(sp);drawAll()}};
+addEventListener('hashchange',route);
+
+/* ---------- map ---------- */
+const ctx=document.createElement('canvas').getContext('2d');
+const F={st:'700 17px "Cormorant Garamond",Georgia,serif',num:'600 14px "Source Sans 3",sans-serif',dam:'italic 600 15px "Cormorant Garamond",Georgia,serif',riv:'italic 600 15px "Cormorant Garamond",Georgia,serif',crk:'italic 600 13px "Cormorant Garamond",Georgia,serif',town:'600 13.5px "Cormorant Garamond",Georgia,serif',area:'500 13px Cinzel,Georgia,serif',ga:'400 12.5px "Source Sans 3",sans-serif'};
+const tw=(t,f,ls=0)=>{ctx.font=f;return ctx.measureText(t).width+ls*t.length};
+const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+const segHit=(p,q,b)=>{for(let i=0;i<=20;i++){const x=p[0]+(q[0]-p[0])*i/20,y=p[1]+(q[1]-p[1])*i/20;if(x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])return true}return false};
+const cross=(a,b,c,d)=>{const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));return o(a,b,c)!==o(a,b,d)&&o(c,d,a)!==o(c,d,b)};
+const major={'Klamath River':2.6,'Trinity River':2,'Scott River':1.7,'Shasta River':1.7,'Salmon River':1.6,'Sprague River':1.6,'Williamson River':1.6,'South Fork Trinity River':1.5,'Lost River':1.2};
+const KMAX=3,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Z.k is screen pixels per base-map pixel (120 m) */
+let Z=d3.zoomIdentity,W=0,H=0,home=d3.zoomIdentity,engaged=false,full=false,items=[],laidK=0,relay=0,frame=0,seen=new Map(),fine=null,coarse=null,FM=null;
+const base=new Image(),tiles=new Map(),canv=()=>$('cv');
+const atHome=()=>Z.k<=home.k*1.001;
+const zoom=d3.zoom().filter(e=>{
+  if(e.target.closest('#zoom,#card,#key,.ctl'))return false;
+  if(e.type==='wheel'){if(!(engaged||full||e.ctrlKey||e.metaKey)){hint();return false}return !(atHome()&&e.deltaY>0&&!full&&!e.ctrlKey)}
+  if(e.type.startsWith('touch'))return e.touches.length>1||!atHome()||full;
+  return !e.button})
+ .on('start',()=>clearTimeout(relay)).on('zoom',e=>{Z=e.transform;move()}).on('end',()=>{clearTimeout(relay);relay=setTimeout(layout,110)});
+function hint(){const h=$('hint');h.classList.add('on');clearTimeout(h.t);h.t=setTimeout(()=>h.classList.remove('on'),1500)}
+function move(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();for(const i of items)i.n.setAttribute('transform',`translate(${i.c[0]*Z.k+Z.x-i.p[0]},${i.c[1]*Z.k+Z.y-i.p[1]})`);
+  if(laidK&&(Z.k/laidK>1.5||Z.k/laidK<.67))layout();$('map').classList.toggle('zoomed',!atHome());$('zi').disabled=Z.k>=KMAX*.999;$('zo').disabled=atHome()})}
+const paths=m=>{const P=(l,close)=>{const p=new Path2D();p.moveTo(...l[0]);if(close){l.forEach(c=>p.lineTo(...c));p.closePath();return p}for(let i=1;i<l.length-1;i++)p.quadraticCurveTo(...l[i],(l[i][0]+l[i+1][0])/2,(l[i][1]+l[i+1][1])/2);p.lineTo(...l.at(-1));return p};return{r:Object.entries(m.rivers).map(([n,l])=>[P(l),major[n]||1]),o:m.reopened.map(l=>P(l)),b:P(m.basin,1)}};
+function getTile(t){let q=tiles.get(t);if(q){tiles.delete(t);tiles.set(t,q);return q}
+ q={im:new Image(),at:0};q.im.onload=()=>{q.at=performance.now();move()};q.im.src=`tiles/${t}.webp`;tiles.set(t,q);if(tiles.size>40)tiles.delete(tiles.keys().next().value);return q}
+/* terrain and lines on canvas */
+function paint(){const c=canv(),dpr=Math.min(devicePixelRatio||1,2.5),w=Math.round(W*dpr),h=Math.round(H*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const g=c.getContext('2d'),k=Z.k;g.setTransform(1,0,0,1,0,0);g.fillStyle='#D9D3C0';g.fillRect(0,0,w,h);g.setTransform(dpr*k,0,0,dpr*k,dpr*Z.x,dpr*Z.y);g.imageSmoothingQuality='high';
+ if(base.complete&&base.naturalWidth)g.drawImage(base,0,0,M.w,M.h);
+ if(k*dpr>1.05){const T=M.tile,x0=-Z.x/k,y0=-Z.y/k,x1=x0+W/k,y1=y0+H/k;let busy=false;
+  for(const t of M.tiles){const[i,j]=t.split('-');if(i*T>x1||(+i+1)*T<x0||j*T>y1||(+j+1)*T<y0)continue;const q=getTile(t);if(!q.at)continue;const a=calm?1:Math.min(1,(performance.now()-q.at)/220);if(a<1)busy=true;g.globalAlpha=a;g.drawImage(q.im,i*T,j*T,T+.6/k,T+.6/k)}
+  g.globalAlpha=1;if(busy)move()}
+ const L=(k>.5&&fine)||coarse,grow=1+Math.max(0,Math.log2(k/.3))*.28,s=(p,col,wd,a=1)=>{g.strokeStyle=col;g.lineWidth=wd/k;g.globalAlpha=a;g.stroke(p)};g.lineJoin=g.lineCap='round';
+ s(L.b,'#4A3A26',1.2,.55);g.setLineDash([9/k,4/k,2/k,4/k]);s(coarse.line,'#4A3A26',1,.6);g.setLineDash([]);
+ const thin=W<480?.8:1;for(const[p,wd]of L.r)if(k>1)s(p,'#F7F2E4',wd*grow*thin+1.6,.28);for(const[p,wd]of L.r)s(p,'#3F7F9C',wd*grow*thin);
+ for(const p of L.o)s(p,'#F7F2E4',2.6*grow*thin+3,.75);for(const p of L.o)s(p,'#8E3B1E',2.6*grow*thin);g.globalAlpha=1}
+function initMap(){
+ coarse=paths(M);coarse.line=new Path2D('M'+M.border.map(c=>c.join()).join('L'));base.onload=move;base.src='base.webp';
+ fetch('map-fine.json').then(r=>r.json()).then(m=>{fine=paths(m);move()}).catch(()=>{});
+ const el=d3.select('#map'),go=(f,...a)=>{engaged=true;el.transition().duration(calm?0:280).call(f,...a)};
+ el.call(zoom);
+ $('zi').onclick=()=>go(zoom.scaleBy,2);$('zo').onclick=()=>go(zoom.scaleBy,.5);$('zr').onclick=()=>go(zoom.transform,home);$('zf').onclick=()=>fill(!full);
+ $('map').addEventListener('pointerdown',()=>engaged=true);$('map').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')engaged=false});
+ $('map').addEventListener('click',e=>{if(sel&&!e.composedPath().some(n=>n.matches?.('.st,#card,#zoom,#key,.ctl')))pick(sel)});
+ $('map').addEventListener('keydown',e=>{const d={ArrowLeft:[90,0],ArrowRight:[-90,0],ArrowUp:[0,90],ArrowDown:[0,-90]}[e.key];if(e.key==='+'||e.key==='=')$('zi').click();else if(e.key==='-')$('zo').click();else if(e.key==='0')$('zr').click();else if(d&&!atHome())go(zoom.translateBy,d[0]/Z.k,d[1]/Z.k);else return;e.preventDefault()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'){if(sel)pick(sel);else if(full)fill(false)}});
+ const key=document.createElement('div');key.id='key';
+ key.innerHTML=`<div><svg viewBox="0 0 30 18"><circle cx="15" cy="9" r="7.5" fill="#8E3B1E" fill-opacity=".85" stroke="#F7F2E4" stroke-width="1.5"/></svg>Fish counted</div><div id="kn"><svg viewBox="0 0 30 18"><circle cx="15" cy="9" r="7" fill="#F7F2E4" fill-opacity=".45" stroke="#8E3B1E" stroke-width="2.6"/></svg>Nests counted</div><div><svg viewBox="0 0 30 18"><path d="M3 9H27" stroke="#8E3B1E" stroke-width="3"/></svg>Reopened river</div><div><svg viewBox="0 0 30 18"><path d="M2 9H28" stroke="#3F7F9C" stroke-width="2"/><path d="M15 1V6.5M15 11.500V17" stroke="currentColor" stroke-width="3"/></svg>Dam removed</div><div><svg viewBox="0 0 30 18"><path d="M2 9H28" stroke="#3F7F9C" stroke-width="2"/><path d="M15 1V17" stroke="currentColor" stroke-width="3"/></svg>Dam still standing</div><div><svg viewBox="0 0 30 18"><path d="M15 3L21 14H9Z" fill="#1F5F7D" stroke="#F7F2E4"/></svg>USGS gauge</div>`;
+ $('map').append(key);place();
+ new ResizeObserver(size).observe($('map'));size();
+}
+/* fit the basin, or keep the same centre when the box changes */
+function size(){const el=$('map');if(!el.clientWidth)return;const w=el.clientWidth,h=el.clientHeight;if(w===W&&h===H)return;const was=!W||atHome(),cx=(W/2-Z.x)/Z.k,cy=(H/2-Z.y)/Z.k;W=w;H=h;
+ const[a,b,c,d]=M.box,k=Math.max(Math.min(W/(c-a),H/(d-b))*.96,W/M.w,H/M.h),at=(x,y,k)=>d3.zoomIdentity.translate(W/2-x*k,H/2-y*k).scale(k);home=at((a+c)/2,(b+d)/2,k);
+ zoom.extent([[0,0],[W,H]]).translateExtent([[0,0],[M.w,M.h]]).scaleExtent([k,KMAX]);place();home=zoom.constrain()(home,[[0,0],[W,H]],[[0,0],[M.w,M.h]]);
+ d3.select(el).interrupt().call(zoom.transform,was?home:at(cx,cy,Math.max(k,Z.k)));clearTimeout(relay);paint();layout()}
+function fill(v){full=v;$('map').classList.toggle('full',v);document.documentElement.classList.toggle('lock',v);$('zf').setAttribute('aria-label',v?'Close full view':'Fill the window');$('zf').title=$('zf').getAttribute('aria-label');v?$('map').append(document.querySelector('.ctl')):document.querySelector('.mapbar').prepend(document.querySelector('.ctl'));place();size()}
+/* on phones the key and card sit under the map */
+function place(){const small=innerWidth<=620&&!full,k=$('key'),c=$('card');for(const e of[k,c])if(e){small?$('map').after(e):$('map').append(e)}if(small&&c&&k)k.after(c)}
+/* symbols and labels: placed once the map settles, carried along while it moves */
+const marks=()=>mode==='last'?D.areas.map(([k,name,v])=>({k,name,v,c:M.areas[k],say:'adult Chinook, '+D.areasYear})):[...Object.entries(D.stations).map(([k,s])=>({k,name:s.name,v:s[sp][0],c:M.stations[k],say:SP[sp]})),...(sp==='chinook'?Object.entries(D.nests).map(([k,n])=>({k:'n_'+k,name:n.name,v:n.v,c:M.areas[k],nest:true,say:'nests'})):[])];
+function layout(){
+ const el=$('map');if(!el.clientWidth||!W)return;clearTimeout(relay);laidK=Z.k;
+ const S=Z.k,zk=S/.3,pr=c=>[c[0]*S+Z.x,c[1]*S+Z.y],un=p=>[(p[0]-Z.x)/S,(p[1]-Z.y)/S],tiny=W<480;
+ const root=d3.select('#ov');root.selectAll('*').remove();items=[];const now=new Map();
+ const defs=root.append('defs'),lm=root.append('g'),ll=root.append('g'),placed=[],leads=[],soft=[],boxes=[],dropped=[];
+ const pin=(par,c)=>{const g=par.append('g');items.push({n:g.node(),c,p:pr(c)});return g};
+ const dots=[];const inV=(p,m=0)=>p[0]>m&&p[1]>m&&p[0]<W-m&&p[1]<H-m;
+ const mr=el.getBoundingClientRect();
+ for(const e of[$('zoom'),$('key'),$('card'),document.querySelector('.ctl')]){if(e&&el.contains(e)&&e.offsetParent!==undefined){const r=e.getBoundingClientRect();if(r.width)placed.push([r.left-mr.left-6,r.top-mr.top-6,r.right-mr.left+6,r.bottom-mr.top+6])}}
+ placed.push([0,H-40,170,H]);
+ for(const n of Object.keys(major))for(const c of M.rivers[n]){const p=pr(c),q=soft.at(-1);if(inV(p)&&(!q||Math.hypot(p[0]-q[0],p[1]-q[1])>7))soft.push(p)}
+ const fr=tiny?.7:1,rad=v=>v?(4.5+Math.sqrt(v)*.24)*fr+Math.max(0,Math.min(4,zk-1)):4.5*fr;
+ const ms=marks().sort((a,b)=>b.v-a.v);for(const m of ms){m.r=rad(m.nest?m.v*2:m.v);dots.push([...pr(m.c),m.r])}
+ const mk=(p,r)=>placed.push([p[0]-r,p[1]-r,p[0]+r,p[1]+r]);
+ const bar=(c,a,gone)=>{const g=pin(lm,c),p=pr(c),t=(a+90)*Math.PI/180,u=[Math.cos(t),Math.sin(t)],f=1+Math.min(.6,Math.max(0,zk-1)*.12),l=(tiny?6:8)*f,o=gone?2.6*f:0;for(const w of[[6,'#F7F2E4'],[3,'#2E2A22']])for(const s of gone?[1,-1]:[1])g.append('path').attr('d',gone?`M${p[0]+u[0]*o*s},${p[1]+u[1]*o*s}L${p[0]+u[0]*l*s},${p[1]+u[1]*l*s}`:`M${p[0]-u[0]*l},${p[1]-u[1]*l}L${p[0]+u[0]*l},${p[1]+u[1]*l}`).attr('stroke',w[1]).attr('stroke-width',w[0]*f).attr('stroke-opacity',w[0]>4?.8:1);mk(p,l-1)};
+ const gone=['Iron Gate','Copco 1','Copco 2','J.C. Boyle'],labels=[];
+ for(const[n,c]of Object.entries(M.dams)){const p=pr(c);if(!inV(p,4))continue;const g=gone.includes(n);bar(c,c[2],g);
+  if(zk<1.6&&n!=='Copco 1'||n==='Copco 2'&&zk<4)continue;labels.push({c,p,r:10,pri:g?(zk<1.6?1:2):5,lead:g,t:[[n==='Copco 1'&&zk<4?(zk<1.6?(tiny?'Dams removed':'Four dams removed'):'Copco 1 and 2'):n+(g?'':' Dam'),F.dam,'#2E2A22']]})}
+ for(const g of D.gauges){const c=M.gauges[g.id],p=pr(c);if(!inV(p,4)||dots.some(d=>Math.hypot(d[0]-p[0],d[1]-p[1])<d[2]+4))continue;pin(lm,c).append('path').attr('d',`M${p[0]},${p[1]-7}l6.5,11.500h-13Z`).attr('fill','#1F5F7D').attr('stroke','#F7F2E4').attr('stroke-width',1.3);mk(p,7);if(zk>=1.6)labels.push({c,p,r:9,pri:4,t:[[fmt(Math.round(g.now))+' cfs, '+g.state.toLowerCase(),F.ga,'#1F4F68']]})}
+ const hollow=(c,t,pri,lead)=>{const p=pr(c);if(!inV(p,4))return;pin(lm,c).append('circle').attr('cx',p[0]).attr('cy',p[1]).attr('r',5).attr('fill','#F7F2E4').attr('stroke','#8E3B1E').attr('stroke-width',2.2);mk(p,6);labels.push({c,p,r:8,pri,lead,t})};
+ if(mode==='now')hollow(M.lower,tiny&&zk<1.6?[['No live count',F.dam,'#5E2410']]:[['Lower river',F.dam,'#5E2410'],['no live count',F.ga,'#5A5242']],3,true);
+ hollow(M.far,[[tiny?'Farthest seen':'Farthest Chinook seen',F.dam,'#5E2410']],3,true);
+ if(mode==='now'&&zk>=1.6)hollow(M.stations.trinity,[['Lower Trinity weir',F.dam,'#5E2410'],['no recent count',F.ga,'#5A5242']],4,true);
+ if(mode==='now'&&zk>=4)hollow(M.stations.sonar,[['Sonar',F.dam,'#5E2410'],['final count pending',F.ga,'#5A5242']],3,true);
+ const press=(g,k)=>g.classed('st',true).on('click',()=>pick(k));
+ // stations, biggest first so small ones stay on top
+ for(const{k,name,v,c,r,nest,say}of ms){const p=pr(c);if(!inV(p,-r))continue;const small=zk<1.6&&(mode==='last'?v<(tiny?3000:1000):tiny&&v<100&&k!==sel);
+  const g=press(pin(lm,c),k).attr('tabindex',0).attr('role','button').attr('aria-label',`${name}, ${fmt(v)} ${say}`).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(k)}});if(small)g.attr('data-quiet',1);
+  g.append('circle').attr('class','hit').attr('cx',p[0]).attr('cy',p[1]).attr('r',Math.max(r+3,15)).attr('fill','transparent');
+  g.append('circle').attr('class','dot').attr('cx',p[0]).attr('cy',p[1]).attr('r',r).attr('fill',v&&!nest?'#8E3B1E':'#F7F2E4').attr('fill-opacity',nest?.45:v?(k===sel?1:.86):.9).attr('stroke',k===sel?'#2E2A22':v&&!nest?'#F7F2E4':'#8E3B1E').attr('stroke-width',nest?3:k===sel?2.5:1.5);
+  mk(p,r*.92);if(small)continue;const val=fmt(v)+(nest?' nests':'');labels.push({c,p,r:r+3,pri:1,lead:true,k,t:tiny&&zk<1.6?[[({trinity:'Trinity',upper:'Main stem',trinhatch:'Hatchery',n_trinity:'Trinity',n_middle:'Middle',n_upper:'Upper'}[k]||name.split(' ')[0])+'  '+val,'700 15px "Cormorant Garamond",Georgia,serif','#4A1C0C']]:[[name,F.st,'#4A1C0C'],[val,F.num,'#4A1C0C']]})}
+ // point labels: least-cost free position, preferring where the label was before
+ let area=0;const cap=()=>area>W*H*(tiny?.055:.06);
+ const enter=(g,key)=>{now.set(key,1);if(!seen.has(key)&&!calm)g.classed('in',true)};
+ const put=L=>{if(L.pri!==1&&cap())return false;const ws=L.t.map(t=>tw(t[0],t[1])),w=Math.max(...ws),lh=19,h=L.t.length*lh,key=L.t[0][0].split('  ')[0],old=seen.get(key);let best=null;
+  for(const d of L.lead?[0,16,32,50,70,92,116].concat(L.k?[145,175]:[]):[0,5])for(let i=0;i<16;i++){const a=i*Math.PI/8,ax=L.p[0]+Math.cos(a)*(L.r+d),ay=L.p[1]+Math.sin(a)*(L.r+d),cx=Math.cos(a),cy=Math.sin(a);
+   const x=cx>.3?ax:cx<-.3?ax-w:ax-w/2,y=cy>.3?ay:cy<-.3?ay-h:ay-h/2,b=[x-3,y-2,x+w+3,y+h+2];
+   if(b[0]<4||b[1]<4||b[2]>W-4||b[3]>H-4||placed.some(o=>hit(o,b)))continue;
+   const e=[Math.max(b[0]+2,Math.min(b[2]-2,L.p[0])),Math.max(b[1]+2,Math.min(b[3]-2,L.p[1]))],q=Math.hypot(e[0]-L.p[0],e[1]-L.p[1])||1,s=[L.p[0]+(e[0]-L.p[0])*Math.min(1,(L.r-1)/q),L.p[1]+(e[1]-L.p[1])*Math.min(1,(L.r-1)/q)];
+   if(d>5&&(!L.loose&&dots.some(o=>Math.hypot(o[0]-L.p[0],o[1]-L.p[1])>1&&segHit(s,e,[o[0]-o[2],o[1]-o[2],o[0]+o[2],o[1]+o[2]]))||boxes.some(o=>segHit(s,e,o))||leads.some(l=>cross(s,e,l[0],l[1]))))continue;if(leads.some(l=>segHit(l[0],l[1],b)))continue;
+   const c=d*1.1+soft.filter(p=>p[0]>b[0]&&p[0]<b[2]&&p[1]>b[1]&&p[1]<b[3]).length*5+(cx>.3?0:cx<-.3?2:5)-(old===i?14:0)+(L.k?90*dots.filter(o=>Math.hypot(o[0]-L.p[0],o[1]-L.p[1])>1&&Math.hypot(o[0]-Math.max(b[0],Math.min(b[2],o[0])),o[1]-Math.max(b[1],Math.min(b[3],o[1])))<o[2]+13).length:0);
+   if(!best||c<best.c)best={c,b,x,y,d,s,e,w,cx,i}}
+  if(!best){dropped.push(L.t[0][0]);return false}
+  placed.push(best.b);boxes.push(best.b);area+=w*h;const g=pin(ll,L.c);enter(g,key);now.set(key,best.i);
+  if(best.d>5){leads.push([best.s,best.e]);g.append('path').attr('d',`M${best.s}L${best.e}`).attr('stroke','#F7F2E4').attr('stroke-opacity',.7).attr('stroke-width',2.6);g.append('path').attr('d',`M${best.s}L${best.e}`).attr('stroke','#3A2D1B').attr('stroke-width',1)}
+  if(L.k){press(g,L.k);g.append('rect').attr('x',best.x-3).attr('y',best.y-2).attr('width',w+6).attr('height',h+4).attr('fill','transparent')}
+  const mid=Math.abs(best.cx)<=.3,left=best.cx<-.3;
+  L.t.forEach((t,i)=>g.append('text').attr('class','lab').attr('x',mid?best.x+w/2:left?best.x+w:best.x).attr('y',best.y+14+i*lh).attr('text-anchor',mid?'middle':left?'end':'start').style('font',t[1]).attr('fill',t[2]).text(t[0]));return true};
+ const tight=l=>['dams','shovel','jenny','bogus','shasta','scott'].indexOf(l.k||'dams');const first=(lo,hi)=>labels.sort((a,b)=>a.pri-b.pri||tight(a)-tight(b)).filter(l=>l.pri>lo&&l.pri<=hi).forEach(l=>{if(!put(l)&&l.k){l.loose=true;if(put(l))dropped.splice(dropped.indexOf(l.t[0][0]),1)}});first(0,1);
+ // river names follow the river
+ let id=0;const rv=(n,f,col,far=[])=>{if(cap())return null;const raw=M.rivers[n].map(pr),P=[];let car=0;for(let i=1;i<raw.length;i++){const a=raw[i-1],b=raw[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!inV(a,-40)){if(P.at(-1))P.push(null);car=0;continue}let t=car;for(;t<l;t+=3)P.push([a[0]+(b[0]-a[0])*t/l,a[1]+(b[1]-a[1])*t/l]);car=t-l}
+  const need=tw(n,f,.7)+10,lim=zk>3?22:13;let best=null;
+  for(let i=0;i<P.length;i+=4){if(!P[i])continue;let j=i;while(j<P.length&&P[j]&&Math.hypot(P[j][0]-P[i][0],P[j][1]-P[i][1])<need)j++;if(j>=P.length||!P[j])continue;
+   let q=P.slice(i,j+1);if(q.length*3>need*2.4)continue;if(q.at(-1)[0]<q[0][0])q=q.reverse();
+   const A=q[0],B=q.at(-1),th=Math.atan2(B[1]-A[1],B[0]-A[0]),c=Math.cos(th),d=Math.sin(th),L=Math.hypot(B[0]-A[0],B[1]-A[1]),uv=q.map(z=>[(z[0]-A[0])*c+(z[1]-A[1])*d,-(z[0]-A[0])*d+(z[1]-A[1])*c]);
+   let sa=0,sb=0;for(const[u,v]of uv){const g=4*u*(L-u)/(L*L);sa+=g*v;sb+=g*g}const k=Math.max(-L*.13,Math.min(L*.13,sa/sb)),fv=u=>k*4*u*(L-u)/(L*L);
+   for(const side of[-1,1]){const res=uv.map(z=>side*(z[1]-fv(z[0]))),mx=Math.max(...res);if(mx>lim)continue;const off=side<0?-(mx+5):mx+14;
+    const o=d3.range(0,L+1,L/8).map(u=>{const v=fv(u)+off;return[A[0]+u*c-v*d,A[1]+u*d+v*c]}),bs=[];for(let z=0;z<=16;z++){const u=L*z/16,v=fv(u)+off-5,x=A[0]+u*c-v*d,y=A[1]+u*d+v*c;bs.push([x-9,y-9,x+9,y+9])}const ub=[Math.min(...bs.map(b=>b[0])),Math.min(...bs.map(b=>b[1])),Math.max(...bs.map(b=>b[2])),Math.max(...bs.map(b=>b[3]))];
+    if(boxes.some(b=>hit(b,ub))||bs.some(b=>b[0]<3||b[1]<3||b[2]>W-3||b[3]>H-3||placed.some(p=>hit(p,b))||leads.some(l=>segHit(l[0],l[1],b)))||far.some(p=>Math.hypot(p[0]-o[0][0],p[1]-o[0][1])<W*.28))continue;
+    const cost=mx*1.6+Math.abs(k)/L*40+Math.abs(th)*7+(side>0?3:0);if(!best||cost<best.c)best={c:cost,o,bs,ub}}}
+  if(!best){if(!far.length)dropped.push(n);return null}
+  placed.push(best.ub);boxes.push(best.ub);area+=(best.ub[2]-best.ub[0])*(best.ub[3]-best.ub[1])*.6;const pid='rp'+id++;defs.append('path').attr('id',pid).attr('d',d3.line().curve(d3.curveCatmullRom)(best.o));
+  const g=pin(ll,un(best.o[4]));enter(g,'~'+n);g.append('text').attr('class','lab rl').style('font',f).attr('letter-spacing',.7).attr('fill',col).append('textPath').attr('href','#'+pid).attr('startOffset',4).text(n);return best.o[0]};
+ const col='#1F4F68',a1=rv('Klamath River',F.riv,col);if(!a1&&zk<2.5)for(const c of[M.areas.midcreeks,M.towns.Klamath,M.gauges['11530500']]){const p=pr(c);if(inV(p,6)&&put({c,p,r:9,lead:true,t:[['Klamath River',F.riv,col]]})){dropped.splice(dropped.indexOf('Klamath River'),1);break}}first(1,3);if(a1&&!tiny)rv('Klamath River',F.riv,col,[a1]);
+ for(const n of['Trinity River',...(zk<2.5?[]:['Scott River','Shasta River']),'Salmon River','Sprague River','Williamson River'])rv(n,F.riv,col);
+ const water=q=>{for(const[n,c]of Object.entries(M.lakes)){if((n==='Upper Klamath Lake')!==q||!q&&zk<1.6)continue;const p=pr(c),r=Math.min(70,c[2]*S*.8);if(inV(p,6)&&!(tiny&&zk<1.6))put({c,p,r,t:[[n,F.crk,col]]})}};
+ water(true);
+ for(const n of['South Fork Trinity River','Lost River','Sycan River','Wood River'].concat(zk>=1.6?Object.keys(M.rivers).filter(n=>!major[n]&&!['Sycan River','Wood River'].includes(n)&&(zk>4||!/Bogus|Jenny|Shovel/.test(n))):[]))rv(n,F.crk,col);
+ // everything else fills what is left
+ labels.filter(l=>l.pri>3).forEach(put);water(false);
+ const small=(c,m,r,t,draw)=>{const p=pr(c);if(!inV(p,6)||placed.some(b=>hit(b,[p[0]-m,p[1]-m,p[0]+m,p[1]+m])))return;const g=pin(lm,c);draw(g,p);if(put({c,p,r,t}))mk(p,m);else{items.splice(items.findIndex(i=>i.n===g.node()),1);g.remove()}};
+ for(const[n,c]of Object.entries(M.peaks))if(c[2]||zk>=1.6)small(c,5,7,[[n,F.town,'#3A2D1B']].concat(c[2]&&!tiny?[[c[2],'italic 500 13px "Cormorant Garamond",Georgia,serif','#5A4A33']]:[]),(g,p)=>g.append('path').attr('d',`M${p[0]},${p[1]-5}l4.500,8h-9Z`).attr('fill','#4A3A26').attr('stroke','#F7F2E4').attr('stroke-width',.8));
+ for(const n of tiny&&zk<1.6?['Klamath Falls','Yreka']:['Klamath Falls','Yreka','Hoopa','Happy Camp','Weaverville','Orleans','Fort Jones','Klamath','Chiloquin','Somes Bar'])small(M.towns[n],3,5,[[n,F.town,'#2C2418']],(g,p)=>g.append('rect').attr('x',p[0]-2.500).attr('y',p[1]-2.500).attr('width',5).attr('height',5).attr('fill','#2C2418').attr('stroke','#F7F2E4').attr('stroke-width',.9));
+ if(!tiny)for(const[n,dy]of[['OREGON',-9],['CALIFORNIA',19]]){const p=pr(M.state),w=tw(n,F.area,3),y=p[1]+dy,b=[p[0]-w/2-10,y-15,p[0]+w/2+10,y+7];if(b[0]<4||b[1]<4||b[2]>W-4||b[3]>H-4||placed.some(o=>hit(o,b)))continue;placed.push(b);const g=pin(ll,M.state);enter(g,n);g.append('text').attr('class','lab').attr('x',p[0]).attr('y',y).attr('text-anchor','middle').attr('letter-spacing',3).style('font',F.area).attr('fill','#4B4637').attr('fill-opacity',.8).text(n)}
+ const kmpx=1000/M.mpp*S,mi=[1,2,5,10,20,50].filter(m=>m*1.609*kmpx<Math.min(150,W*.3)).pop(),L=mi*1.609*kmpx,km=mi<5?(mi*1.609).toFixed(1):Math.round(mi*1.609);if(mi){const sb=root.append('g').attr('transform',`translate(14,${H-20})`);sb.append('path').attr('d',`M0,-5V0H${L}V-5`).attr('fill','none').attr('stroke','#F7F2E4').attr('stroke-width',4.5).attr('stroke-opacity',.8);sb.append('path').attr('d',`M0,-5V0H${L}V-5`).attr('fill','none').attr('stroke','#2E2A22').attr('stroke-width',1.5);sb.append('text').attr('x',0).attr('y',14).style('font',F.ga).attr('fill','#2E2A22').text(`${mi} mi / ${km} km`)}
+ seen=now;el.dataset.dropped=dropped.join('|');move();
+}
+function drawMap(){size();layout()}
+function pick(k){sel=k===sel?null:k;$('card')?.remove();if(sel){const c=document.createElement('div');c.id='card';let h;
+ if(mode==='last'){const a=D.areas.find(a=>a[0]===k);h=`<h3>${a[1]}</h3><p style="color:inherit;font-size:17px">${fmt(a[2])} adult Chinook in ${D.areasYear}</p>`+(D.notes[k]?`<p>${D.notes[k]}</p>`:'')}
+ else if(k.startsWith('n_')){const n=D.nests[k.slice(2)];h=`<h3>${n.name}</h3><table><tr><th></th><th>2026</th><th>2025</th></tr><tr><td>Nests</td><td>${fmt(n.v)}</td><td>${n.last==null?'n/a':fmt(n.last)}</td></tr></table><p>${n.note} Counted through ${n.through}.</p>`}
+ else{const s=D.stations[k],row=n=>`<tr><td>${SP[n]}</td><td>${fmt(s[n][0])}</td><td>${pair(n)?s[n][1]==null?'n/a':fmt(s[n][1]):''}</td></tr>`,old=Object.keys(SP).filter(n=>!pair(n)&&s[n][1]!=null).map(n=>fmt(s[n][1])+' '+SP[n].toLowerCase());h=`<h3>${s.name}</h3><table><tr><th></th><th>2026</th><th>2025</th></tr>${Object.keys(SP).map(row).join('')}</table>${D.notes[k]?`<p>${D.notes[k]}</p>`:''}<p>Counted through ${s.through}. Chinook include jacks.${old.length?` All of last season: ${old.join(', ')}.`:''}</p>`}
+ c.innerHTML='<button aria-label="Close">×</button>'+h;c.querySelector('button').onclick=()=>pick(k);$('map').append(c);place()}layout()}
+function setMode(k){if(sel)pick(sel);mode=k;seg($('mode'),{now:'This Fall',last:'Last Year’s Run'},mode,setMode);$('sp').hidden=mode==='last';$('kn').style.display=mode==='now'&&sp==='chinook'?'':'none';$('mapnote').textContent=mode==='last'?`Adult Chinook in ${D.areasYear}, preliminary`:`Station counts through ${D.text.counted}`;drawMap()}
+function words(){const T=D.text;$('sub').textContent=d3.timeFormat('%B %-d, %Y')(new Date(D.asof+'T00:00'));$('state').innerHTML=T.states.map(([a,b,c])=>`<div><dt>${a}</dt><dd><div class="s" style="border:0;padding:0">${b}</div><p>${c}</p></dd></div>`).join('');$('ay').textContent=D.areasYear;
+ $('gnote').textContent='Flow in cubic feet per second, USGS gauges, '+d3.timeFormat('%B %-d')(new Date(d3.max(D.gauges,g=>g.at)))+'.';
+ const mx=d3.max(D.areas,a=>a[2]);$('areas').innerHTML=[...d3.group(D.areas,a=>a[3])].map(([n,l])=>`<div><h3>${n}<span>${fmt(d3.sum(l,a=>a[2]))}</span></h3>${l.map(a=>`<div class="ar"><span>${a[1]}</span><i style="width:${a[2]/mx*100}%"></i><u>${fmt(a[2])}</u></div>`).join('')}</div>`).join('');
+ $('catch').textContent=`Most fish pass through the lower river and spawn farther up. Fish caught are not included above: ${fmt(D.catch.lower)} adults on the lower Klamath and ${fmt(D.catch.trinity)} on the Trinity.`}
+
+/* ---------- charts ---------- */
+const axis=(g,y,w,ml,n=4)=>{for(const t of y.ticks(n)){g.append('path').attr('d',`M${ml},${y(t)}H${w}`).attr('stroke','var(--line)').attr('stroke-width',t?.7:1.2);g.append('text').attr('x',ml-8).attr('y',y(t)+4).attr('text-anchor','end').text(fmt(t))}};
+const pair=n=>D.lastYear[n]==='same week';
+function season(){$('k25').style.display=pair(sp)?'':'none';const el=$('season'),h=330;if(!el.clientWidth)return;const [g,w]=sv(el,h),s=D.weekly[sp]&&(pair(sp)?D.weekly[sp]:{2026:D.weekly[sp]['2026']});
+ if(!s){g.append('text').attr('x',0).attr('y',40).text('No weekly record for steelhead yet.');return}
+ const ml=46,x=d3.scaleTime([sp==='coho'?day('10-25'):day('09-05'),d3.max(Object.values(s).flat(),d=>d3.timeDay.offset(day(d[0]),6))],[ml,w-8]),y=d3.scaleLinear([0,d3.max(Object.values(s).flat(),d=>d[1])*1.1],[h-28,12]);axis(g,y,w,ml);
+ for(const t of x.ticks(w<460?d3.timeMonth:d3.timeWeek.every(2)))g.append('text').attr('x',x(t)).attr('y',h-6).attr('text-anchor','middle').text(d3.timeFormat(w<460?'%b':'%b %-d')(t));
+ const ln=d3.line(d=>x(day(d[0])),d=>y(d[1])).curve(d3.curveMonotoneX);
+ for(const[k,c]of[['2025','--last'],['2026','--fish']].filter(a=>s[a[0]])){g.append('path').attr('d',ln(s[k])).attr('fill','none').attr('stroke',`var(${c})`).attr('stroke-width',k==='2026'?3:2);for(const d of s[k])g.append('circle').attr('cx',x(day(d[0]))).attr('cy',y(d[1])).attr('r',4).attr('fill',`var(${c})`).attr('stroke','var(--bg)').attr('stroke-width',2)}
+ const pts=Object.keys(s).flatMap(k=>s[k].map(d=>[x(day(d[0])),y(d[1]),k,d]));
+ g.append('rect').attr('width',w).attr('height',h).attr('fill','transparent').on('pointermove pointerdown',e=>{const[a,b]=d3.pointer(e),p=d3.least(pts,p=>Math.hypot(p[0]-a,p[1]-b));tip(el,p[0],p[1],[`${d3.timeFormat('%b %-d')(day(p[3][0]))}, ${p[2]}`,`${fmt(p[3][1])} ${SP[sp]}`])}).on('pointerleave',()=>tip(el))}
+function bars(){const two=pair(sp)?[0,1]:[0];$('bt').textContent=two[1]?'By station, same week last year':'By station, so far';const mx=d3.max(Object.values(D.stations).flatMap(s=>two.map(i=>s[sp][i])));
+ $('sl').textContent={chinook:'Chinook at the five counting stations, jacks included.',coho:'Adult coho at the Scott River station, where nearly all are counted.',steelhead:'Adult steelhead at the five counting stations.'}[sp];
+ $('bars').innerHTML=Object.entries(D.stations).map(([k,s])=>`<div class="bar"><div class="t"><b>${s.name}</b></div>${two.map(i=>`<div class="r"><i class="${'ab'[i]}" style="width:${s[sp][i]?s[sp][i]/mx*100:0}%"></i><u>${s[sp][i]==null?'n/a':fmt(s[sp][i])}</u></div>`).join('')}</div>`).join('')+`<p class="fn" style="margin:0">${D.text.bars[sp]}</p>`}
+function years(){const el=$('years'),h=340;if(!el.clientWidth)return;const [g,w]=sv(el,h),d=Object.entries(D.years[river]).map(([a,b])=>[+a,b]),ml=60,x=d3.scaleBand(d3.range(1978,2027),[ml,w]).padding(.22),y=d3.scaleLinear([0,d3.max(d,q=>q[1])*1.02],[h-28,58]);
+ $('yl').textContent=river==='basin'?'Adult fall Chinook returning to the whole basin.':`Adult fall Chinook spawning in ${river==='bogus'?'Bogus Creek':'the '+D.stations[river].name}.`;axis(g,y,w,ml);
+ const a=x(2023)+x.bandwidth()+x.step()*.11;g.append('rect').attr('x',x(2024)-x.step()*.11).attr('y',44).attr('width',w-x(2024)+x.step()*.11).attr('height',h-28-44).attr('fill','var(--band)').attr('fill-opacity',.6);
+ for(const q of d)g.append('path').attr('d',(()=>{const X=x(q[0]),b=x.bandwidth(),r=Math.min(3,b/3),Y=y(q[1]),B=y(0);return`M${X},${B}V${Y+r}Q${X},${Y} ${X+r},${Y}H${X+b-r}Q${X+b},${Y} ${X+b},${Y+r}V${B}Z`})()).attr('fill',q[0]>=2024?'var(--fish)':'var(--water)').attr('fill-opacity',q[0]>=2024?1:.75);
+ g.append('path').attr('d',`M${a},${h-28}V30`).attr('stroke','var(--ink)').attr('stroke-width',1.6);
+ const t=g.append('text').attr('x',a-8).attr('y',26).attr('text-anchor','end').style('fill','var(--ink)').style('font','600 20px var(--disp)');t.text(w<520?'Dams removed, 2023–24':'Four Klamath dams removed, 2023–24');
+ const px=x(2026),b=x.bandwidth();g.append('rect').attr('x',px).attr('y',y(0)-34).attr('width',b).attr('height',34).attr('fill','none').attr('stroke','var(--fish)').attr('stroke-dasharray','3 3');
+ for(const q of d3.range(1980,2026,w<520?15:w<800?10:5))g.append('text').attr('x',x(q)+b/2).attr('y',h-6).attr('text-anchor','middle').text(q);
+ g.append('rect').attr('width',w).attr('height',h).attr('fill','transparent').on('pointermove pointerdown',e=>{const[m]=d3.pointer(e),i=Math.max(0,Math.min(48,Math.floor((m-ml)/x.step()))),q=d[i];q?tip(el,x(q[0])+b/2,y(q[1]),[String(q[0]),fmt(q[1])+' adults']):tip(el,px,y(0)-34,['2026','Final count pending'])}).on('pointerleave',()=>tip(el))}
+function gauges(){const n=D.gauges[0].flow.length,x=d3.scaleLinear([0,n-1],[0,300]);s0=new Date(D.flowStart+'T00:00'),mon=d3.timeMonths(s0,d3.timeDay.offset(s0,n)).filter((_,i,a)=>a.length<7||i%2===0).map(m=>`<span style="left:${(d3.timeDay.count(s0,m)/(n-1)*100).toFixed(1)}%">${d3.timeFormat('%b')(m)}</span>`).filter((_,i,a)=>i<a.length).join('');$('gs').innerHTML=D.gauges.map(q=>{const y=d3.scaleSqrt([0,d3.max([...q.hi,...q.flow])],[60,3]),ar=d3.area((_,i)=>x(i),(_,i)=>y(q.lo[i]),(_,i)=>y(q.hi[i])),l=d3.line((_,i)=>x(i),v=>y(v)).defined(v=>v!=null);
+ return`<div class="g"><div class="t"><span class="n">${q.name}</span><span>${q.state}</span></div><div class="c">${fmt(Math.round(q.now))} cfs${q.temp!=null?`, water ${Math.round(q.temp*1.8+32)}°F`:''}</div><svg viewBox="0 0 300 74" preserveAspectRatio="none" role="img" aria-label="${q.name}, flow since September, ${q.state.toLowerCase()}"><path d="${ar(q.hi)}" fill="var(--band)"/><path d="${l(q.flow)}" fill="none" stroke="var(--last)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="c mo">${mon}</div></div>`}).join('')}
+function setSp(k){if(sel?.startsWith('n_')&&k!=='chinook')pick(sel);sp=k;if(!on())return;$('kn').style.display=mode==='now'&&sp==='chinook'?'':'none';for(const i of['sp','sp2'])seg($(i),SP,sp,setSp);drawMap();season();bars()}
+function setR(k){river=k;seg($('yr'),{basin:'Whole basin',shasta:'Shasta',scott:'Scott',bogus:'Bogus'},river,setR);if(on())years()}
+function drawAll(){if(!on())return;drawMap();season();bars();years()}
+Promise.all([fetch('salmon.json').then(r=>r.json()),fetch('map.json').then(r=>r.json()),document.fonts.load('700 17px "Cormorant Garamond"').catch(()=>0),document.fonts.load('italic 600 15px "Cormorant Garamond"').catch(()=>0)]).then(([a,b])=>{D=a;M=b;M.lower=M.areas.lower;words();initMap();setMode('now');setSp('chinook');setR('basin');$('yt').innerHTML='<tr><th>Year</th><th>Whole basin</th><th>Shasta</th><th>Scott</th><th>Bogus</th></tr>'+d3.range(2025,1977,-1).map(y=>`<tr><td>${y}</td>${['basin','shasta','scott','bogus'].map(k=>`<td>${fmt(D.years[k][y])}</td>`).join('')}</tr>`).join('');gauges();
+ $('above').innerHTML=D.above.map(([y,v,t])=>`<div><span>${y}</span><b class="${v?'':'w'}">${v?fmt(v):t}</b></div>`).join('');
+ let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;if(on()){season();years()}}});document.fonts.ready.then(drawAll)}).catch(e=>{$('sl').textContent='The data did not load. Try refreshing.';console.error(e)});
+route();
+}
+</script>
+</body>
+</html>
