@@ -20,14 +20,14 @@
    ],
    [
     "River flow",
-    "Low",
-    "Below normal at every gauge."
+    "Mixed",
+    "Normal on the Shasta, the Trinity and the lower Klamath. Low on the Scott and the upper Klamath."
    ]
   ],
   "bars": {
-   "chinook": "Jacks included. 2026 through December 10, 2025 through December 4. Final count pending.",
-   "coho": "2026 so far. Final count pending. Last season’s full count at the Scott was 509.",
-   "steelhead": "2026 so far. Final count pending. Last season’s full counts were 557 at the Scott and 208 at the Shasta."
+   "chinook": "Jacks included. 2026 so far, through December 10. 2025 is the full-season total. 2026 counts are the state’s, reported by Siskiyou News.",
+   "coho": "2026 so far, through December 10. 2025 is the full-season total. 2026 counts are the state’s, reported by Siskiyou News.",
+   "steelhead": "2026 so far, through December 10. 2025 is the full-season total. 2026 counts are the state’s, reported by Siskiyou News."
   }
  },
  "stations": {
@@ -36,7 +36,7 @@
    "through": "Dec 10",
    "chinook": [
     3568,
-    5859
+    5865
    ],
    "coho": [
     2,
@@ -52,7 +52,7 @@
    "through": "Dec 10",
    "chinook": [
     1106,
-    2876
+    3171
    ],
    "coho": [
     2106,
@@ -68,7 +68,7 @@
    "through": "Dec 10",
    "chinook": [
     5,
-    316
+    314
    ],
    "coho": [
     3,
@@ -76,7 +76,7 @@
    ],
    "steelhead": [
     9,
-    null
+    16
    ]
   },
   "shovel": {
@@ -84,7 +84,7 @@
    "through": "Dec 10",
    "chinook": [
     83,
-    263
+    327
    ],
    "coho": [
     3,
@@ -100,7 +100,7 @@
    "through": "Dec 10",
    "chinook": [
     16,
-    208
+    210
    ],
    "coho": [
     0,
@@ -155,48 +155,6 @@
      "12-10",
      4778
     ]
-   ],
-   "2025": [
-    [
-     "09-25",
-     2644
-    ],
-    [
-     "10-02",
-     4246
-    ],
-    [
-     "10-09",
-     5809
-    ],
-    [
-     "10-16",
-     7338
-    ],
-    [
-     "10-22",
-     8117
-    ],
-    [
-     "11-06",
-     9522
-    ],
-    [
-     "11-13",
-     9522
-    ],
-    [
-     "11-20",
-     9523
-    ],
-    [
-     "11-24",
-     9524
-    ],
-    [
-     "12-04",
-     9522
-    ]
    ]
   },
   "coho": {
@@ -228,24 +186,6 @@
     [
      "12-10",
      2106
-    ]
-   ],
-   "2025": [
-    [
-     "11-04",
-     36
-    ],
-    [
-     "11-20",
-     38
-    ],
-    [
-     "11-24",
-     42
-    ],
-    [
-     "12-04",
-     38
     ]
    ]
   }
@@ -614,10 +554,5 @@
   "shasta": 4849,
   "bogus": 1798,
   "basin": 46002
- },
- "lastYear": {
-  "chinook": "same week",
-  "coho": "full season",
-  "steelhead": "full season"
  }
 }
